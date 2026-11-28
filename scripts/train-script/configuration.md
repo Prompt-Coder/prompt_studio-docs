@@ -494,6 +494,7 @@ The line, then **train name = how many**: `lossantos = { polar = 3, mytrain = 1 
 * **Train names** are the entries in `registry` below, or an installed train pack's `key`. Converted GTA5-Mods trains have names like `kt_<name>` — see [Train Packs](train-packs.md).
 * **Not installed** = replaced by a train that is, so the line keeps its number of trains: the `default` train first, then another train from `fleet`, then any train pack. With no train at all, the line goes dormant.
 * **A train pack on no line** makes the console say `<train> is installed but not running on any track`, with a line ready to paste here.
+* **The metro too:** `metro = { metro = 4 }` runs 4 metros instead of 8. The same works for the monorail: `monorail = { metro = 2 }`.
 
 {% hint style="info" %}
 Since 2.1.2. Older versions read these numbers as chances. An old config (numbers adding up to more than 20) still works the old way, and the console asks you to switch.

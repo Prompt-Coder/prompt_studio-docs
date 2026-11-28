@@ -102,7 +102,9 @@ Since 2.1.2. Older versions read these numbers as chances, not counts.
 
 <summary>Which names can I use?</summary>
 
-**Lines:** `lossantos`, `sandy`, `roxwood` (needs the Roxwood map), `monorail` (needs the monorail map). The metro runs by itself.
+**Lines:** `lossantos`, `sandy`, `roxwood` (needs the Roxwood map), `monorail` (needs the monorail map), `metro`.
+
+**Metro:** it runs 8 trains by itself. Want a different number? Add `metro = { metro = 4 }`.
 
 **Trains:** `polar` (Polar Express), `bullet` (AERION bullet train), or the name of a train pack you installed. Not sure of a name? The console tells you — see below.
 
