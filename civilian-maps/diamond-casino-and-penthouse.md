@@ -100,20 +100,13 @@ Never start the Legacy and the Enhanced copy of the same resource together.
 {% step %}
 #### Step 3 — Import the door locks (ox\_doorlock)
 
-Using ox\_doorlock? Import the SQL from the **Doorlock SQL** tab below into your database. It adds the entrance doors of the suites and penthouses. Skip this step if you don't use ox\_doorlock.
+Using ox\_doorlock? Import the SQL from the **Doorlock SQL** tab below into your database. It adds **30 doors**: the casino and lobby entrances, cashier, VIP rooms, stairwells, garage, the hotel corridor and every suite and penthouse entrance. Skip this step if you don't use ox\_doorlock.
 {% endstep %}
 
 {% step %}
 #### Step 4 — Restart your server
 
-Do a **full server restart**, then check the interiors:
-
-| Location | Coordinates |
-| --- | --- |
-| **Casino floor** | `964.73, 60.31, 83.34` |
-| **Main lobby** | `932.83, 36.88, 81.10` |
-| **Hotel corridor** | `968.27, 46.17, 116.19` |
-| **Penthouse 1 (inside the entrance)** | `974.11, 72.25, 116.96` |
+Do a **full server restart**, then go to the casino floor at `964.73, 60.31, 83.34`.
 
 If the interiors load and you can walk from the hotel corridor into a suite, installation was successful ✅
 
@@ -129,7 +122,7 @@ If the interiors load and you can walk from the hotel corridor into a suite, ins
 {% tab title="Features" %}
 #### 🎰 Casino
 
-The casino floor with the cashier and two VIP rooms, the main lobby with its corridor, shop and toilets, the underground garage with its own lobby and lifts, and a stairwell.
+The casino floor with the cashier and two VIP rooms, the main lobby with its restaurant, shop and toilets, the underground garage with its own lobby and lifts, and a stairwell.
 
 #### 🏨 Hotel floor
 
@@ -139,63 +132,48 @@ A hallway on the top floor with a bar, **LX suites**, **ST suites** and **pentho
 
 Each suite type has two styles of the same layout. The default style shows without any script; the second style can be switched per suite (see the **Room Styles** tab).
 
-#### 📍 Interiors
-
-| Interior | Resource | Interior position (x, y, z) |
-| --- | --- | --- |
-| Casino floor | `int_casino_1` | `967.01, 58.19, 87.59` |
-| Main lobby | `int_casino_1` | `937.33, 26.47, 84.54` |
-| Garage | `int_casino_1` | `958.12, 42.70, 77.35` |
-| Garage lobby | `int_casino_1` | `946.56, 66.78, 72.15` |
-| Stairs | `int_casino_1` | `933.60, 63.02, 76.44` |
-| Vent | `diamond_vent` | `948.08, 41.49, 84.93` |
-| Hotel corridor | `casinopenthouse_1` | `959.02, 40.07, 116.28` |
-| Penthouse floor bar | `casinopenthouse_1` | `959.02, 40.07, 116.28` |
-| LX suite 1 | `casinopenthouse_1` | `956.35, 37.05, 115.20` |
-| LX suite 2 | `casinopenthouse_1` | `949.37, 25.88, 115.20` |
-| LX suite 3 | `casinopenthouse_1` | `958.37, 20.25, 115.20` |
-| LX suite 4 | `casinopenthouse_1` | `965.30, 31.33, 115.20` |
-| ST suite 1 | `casinopenthouse_1` | `966.41, 53.16, 115.20` |
-| ST suite 2 | `casinopenthouse_1` | `961.91, 45.95, 115.20` |
-| ST suite 3 | `casinopenthouse_1` | `971.44, 41.09, 115.20` |
-| ST suite 4 | `casinopenthouse_1` | `975.92, 48.25, 115.20` |
-| Penthouse 1 | `casinopenthouse_1` | `971.31, 75.59, 115.96` |
-| Penthouse 2 | `casinopenthouse_1` | `985.60, 66.92, 115.96` |
 {% endtab %}
 
 {% tab title="Room Styles" %}
 Every suite and penthouse has two styles: the same room with a different finish. The **default style** is set by the map, so it shows without any script.
 
-| Suite | Inside the entrance | Entrance door | Default style | Second style |
-| --- | --- | --- | --- | --- |
-| LX-1 | `957.14, 33.42, 116.20` | `957.40, 32.24, 116.35` | `entity_set_5` | `entity_set_6` |
-| LX-2 | `950.16, 22.24, 116.20` | `950.41, 21.07, 116.35` | `entity_set_5` | `entity_set_6` |
-| LX-3 | `957.58, 23.88, 116.20` | `957.33, 25.06, 116.35` | `entity_set_5` | `entity_set_6` |
-| LX-4 | `964.51, 34.97, 116.20` | `964.25, 36.14, 116.35` | `entity_set_5` | `entity_set_6` |
-| ST-1 | `969.21, 53.09, 116.20` | `970.41, 53.06, 116.35` | `entity_set_1` | `entity_set_2` |
-| ST-2 | `964.70, 45.88, 116.20` | `965.90, 45.85, 116.35` | `entity_set_1` | `entity_set_2` |
-| ST-3 | `968.65, 41.15, 116.20` | `967.45, 41.18, 116.35` | `entity_set_1` | `entity_set_2` |
-| ST-4 | `973.13, 48.32, 116.20` | `971.93, 48.34, 116.35` | `entity_set_1` | `entity_set_2` |
-| PH-1 | `974.11, 72.25, 116.96` | `974.88, 71.33, 117.10` | `entity_set_3` | `entity_set_4` |
-| PH-2 | `982.80, 70.27, 116.96` | `982.03, 71.19, 117.10` | `entity_set_3` | `entity_set_4` |
+| Suites | Default style | Second style |
+| --- | --- | --- |
+| LX-1 to LX-4 | `entity_set_5` | `entity_set_6` |
+| ST-1 to ST-4 | `entity_set_1` | `entity_set_2` |
+| PH-1, PH-2 | `entity_set_3` | `entity_set_4` |
 
 To switch a suite to its other style, run this on the **client** (entity sets are not synced by the game: run it on every client, for example when a player enters the hotel floor):
 
 {% code title="client.lua" %}
 ```lua
-local Styles = {
-    lx = { 'entity_set_5', 'entity_set_6' },
-    st = { 'entity_set_1', 'entity_set_2' },
-    ph = { 'entity_set_3', 'entity_set_4' },
+local Suites = {
+    ['LX-1'] = { type = 'lx', pos = vector3(956.35, 37.05, 115.20) },
+    ['LX-2'] = { type = 'lx', pos = vector3(949.37, 25.88, 115.20) },
+    ['LX-3'] = { type = 'lx', pos = vector3(958.37, 20.25, 115.20) },
+    ['LX-4'] = { type = 'lx', pos = vector3(965.30, 31.33, 115.20) },
+    ['ST-1'] = { type = 'st', pos = vector3(966.41, 53.16, 115.20) },
+    ['ST-2'] = { type = 'st', pos = vector3(961.91, 45.95, 115.20) },
+    ['ST-3'] = { type = 'st', pos = vector3(971.44, 41.09, 115.20) },
+    ['ST-4'] = { type = 'st', pos = vector3(975.92, 48.25, 115.20) },
+    ['PH-1'] = { type = 'ph', pos = vector3(971.31, 75.59, 115.96) },
+    ['PH-2'] = { type = 'ph', pos = vector3(985.60, 66.92, 115.96) },
 }
 
---- @param coords vector3 a point inside the suite ("Inside the entrance" above)
---- @param suiteType 'lx'|'st'|'ph'
+local Types = {
+    lx = { interior = 'cas_lx_shell_col',      sets = { 'entity_set_5', 'entity_set_6' } },
+    st = { interior = 'cas_st_room_shell_col', sets = { 'entity_set_1', 'entity_set_2' } },
+    ph = { interior = 'cas_ph_shell_col',      sets = { 'entity_set_3', 'entity_set_4' } },
+}
+
+--- @param suite string 'LX-1' ... 'PH-2'
 --- @param style integer 1 = default style, 2 = second style
-local function setSuiteStyle(coords, suiteType, style)
-    local interior = GetInteriorAtCoords(coords.x, coords.y, coords.z)
+local function setSuiteStyle(suite, style)
+    local s = Suites[suite]
+    local t = Types[s.type]
+    local interior = GetInteriorAtCoordsWithType(s.pos.x, s.pos.y, s.pos.z, t.interior)
     if interior == 0 then return false end
-    for i, setName in ipairs(Styles[suiteType]) do
+    for i, setName in ipairs(t.sets) do
         if i == style then
             ActivateInteriorEntitySet(interior, setName)
         else
@@ -207,43 +185,180 @@ local function setSuiteStyle(coords, suiteType, style)
 end
 
 -- Example: LX-1 in its second style
-setSuiteStyle(vector3(957.14, 33.42, 116.20), 'lx', 2)
+setSuiteStyle('LX-1', 2)
 ```
 {% endcode %}
 
 {% hint style="info" %}
-Each suite is its own interior, so switching one suite doesn't change the others. `GetInteriorAtCoords` only finds an interior that is loaded: run it when the player is near the hotel floor.
+Each suite is its own interior, so switching one suite doesn't change the others. The interior is only found while it is loaded: run it when the player is near the hotel floor.
 {% endhint %}
 {% endtab %}
 
-{% tab title="Coordinates" %}
-Standing spots inside each area, for teleports and scripts:
+{% tab title="Casino Props" %}
+World positions of the casino game props, for minigame and target scripts. Each line is `vector4(x, y, z, heading)` of the prop itself (its base, on the floor).
 
-| Area | Coordinates |
-| --- | --- |
-| Casino floor | `964.73, 60.31, 83.34` |
-| Cashier | `948.05, 65.05, 83.34` |
-| VIP entrance | `980.50, 48.92, 82.83` |
-| VIP room 1 | `962.79, 33.55, 86.93` |
-| VIP room 2 | `986.51, 71.50, 86.93` |
-| Main lobby | `932.83, 36.88, 81.10` |
-| Lobby lifts | `942.25, 51.94, 81.10` |
-| Lobby corridor | `948.30, 29.38, 81.10` |
-| Shop | `955.87, 27.30, 81.10` |
-| Room `dress` | `959.91, 34.40, 81.10` |
-| Toilets | `950.63, 20.02, 82.08` |
-| Room `rest` | `930.63, 15.16, 81.90` |
-| Garage | `963.16, 46.93, 71.06` |
-| Garage exit ramp | `935.79, 20.58, 75.46` |
-| Garage lobby | `949.34, 71.48, 70.91` |
-| Garage lifts | `943.38, 62.04, 70.91` |
-| Hotel corridor (LX suites) | `957.51, 28.95, 116.19` |
-| Hotel corridor (ST suites) | `968.27, 46.17, 116.19` |
-| Hotel corridor (middle) | `973.61, 61.04, 116.19` |
-| Hotel corridor (penthouses) | `979.21, 72.24, 116.96` |
-| Penthouse floor bar | `945.35, 9.53, 116.19` |
+<details>
 
-Suite and penthouse spots are in the **Room Styles** tab.
+<summary>Slot machines (74)</summary>
+
+| Model | Where | Position |
+| --- | --- | --- |
+| `fr_casino_slot_01` | Casino floor | `vector4(951.39, 51.85, 82.34, 63.0)` |
+| `fr_casino_slot_01` | Casino floor | `vector4(952.16, 56.00, 82.34, 108.0)` |
+| `fr_casino_slot_01` | Casino floor | `vector4(958.24, 72.15, 82.34, 328.0)` |
+| `fr_casino_slot_01` | Casino floor | `vector4(963.06, 44.52, 82.34, 233.0)` |
+| `fr_casino_slot_01` | Casino floor | `vector4(963.06, 71.80, 82.35, 28.0)` |
+| `fr_casino_slot_01` | Casino floor | `vector4(964.19, 72.69, 82.34, 43.0)` |
+| `fr_casino_slot_01` | Casino floor | `vector4(967.26, 47.08, 82.34, 178.0)` |
+| `fr_casino_slot_01` | VIP room 1 | `vector4(970.10, 45.25, 85.93, 328.0)` |
+| `fr_casino_slot_01` | VIP entrance | `vector4(972.04, 44.91, 81.83, 148.0)` |
+| `fr_casino_slot_01` | Casino floor | `vector4(976.31, 61.65, 82.34, 303.0)` |
+| `fr_casino_slot_01` | Casino floor | `vector4(976.78, 66.49, 82.35, 243.0)` |
+| `fr_casino_slot_01` | VIP room 2 | `vector4(979.24, 59.86, 85.93, 148.0)` |
+| `fr_casino_slot_02` | Casino floor | `vector4(951.72, 52.50, 82.34, 63.0)` |
+| `fr_casino_slot_02` | Casino floor | `vector4(951.87, 56.69, 82.34, 123.0)` |
+| `fr_casino_slot_02` | Casino floor | `vector4(958.86, 71.78, 82.34, 333.0)` |
+| `fr_casino_slot_02` | Casino floor | `vector4(962.42, 71.50, 82.35, 18.0)` |
+| `fr_casino_slot_02` | Casino floor | `vector4(963.51, 45.12, 82.34, 233.0)` |
+| `fr_casino_slot_02` | Casino floor | `vector4(964.70, 73.25, 82.34, 48.0)` |
+| `fr_casino_slot_02` | Casino floor | `vector4(967.98, 46.97, 82.34, 173.0)` |
+| `fr_casino_slot_02` | VIP room 1 | `vector4(970.75, 44.84, 85.93, 328.0)` |
+| `fr_casino_slot_02` | VIP entrance | `vector4(971.44, 45.29, 81.83, 148.0)` |
+| `fr_casino_slot_02` | Casino floor | `vector4(976.45, 65.85, 82.35, 248.0)` |
+| `fr_casino_slot_02` | Casino floor | `vector4(976.74, 61.04, 82.34, 308.0)` |
+| `fr_casino_slot_02` | VIP room 2 | `vector4(981.75, 58.29, 85.93, 148.0)` |
+| `fr_casino_slot_03` | Casino floor | `vector4(951.46, 57.30, 82.34, 128.0)` |
+| `fr_casino_slot_03` | Casino floor | `vector4(959.53, 71.51, 82.34, 343.0)` |
+| `fr_casino_slot_03` | Casino floor | `vector4(963.99, 45.66, 82.34, 223.0)` |
+| `fr_casino_slot_03` | Casino floor | `vector4(965.10, 73.80, 82.34, 53.0)` |
+| `fr_casino_slot_03` | Casino floor | `vector4(968.65, 46.79, 82.34, 163.0)` |
+| `fr_casino_slot_03` | Casino floor | `vector4(976.19, 65.18, 82.34, 253.0)` |
+| `fr_casino_slot_03` | Casino floor | `vector4(977.19, 60.48, 82.34, 313.0)` |
+| `fr_casino_slot_03` | VIP entrance | `vector4(979.79, 58.66, 81.83, 328.0)` |
+| `fr_casino_slot_04` | Casino floor | `vector4(950.99, 57.86, 82.34, 133.0)` |
+| `fr_casino_slot_04` | Casino floor | `vector4(952.01, 53.17, 82.34, 73.0)` |
+| `fr_casino_slot_04` | Casino floor | `vector4(960.23, 71.35, 82.35, 348.0)` |
+| `fr_casino_slot_04` | Casino floor | `vector4(964.55, 46.13, 82.34, 218.0)` |
+| `fr_casino_slot_04` | Casino floor | `vector4(969.31, 46.53, 82.34, 153.0)` |
+| `fr_casino_slot_04` | VIP room 1 | `vector4(972.02, 44.05, 85.93, 328.0)` |
+| `fr_casino_slot_04` | Casino floor | `vector4(976.00, 64.47, 82.34, 258.0)` |
+| `fr_casino_slot_04` | Casino floor | `vector4(977.73, 60.01, 82.34, 323.0)` |
+| `fr_casino_slot_04` | VIP entrance | `vector4(980.39, 58.28, 81.83, 328.0)` |
+| `fr_casino_slot_04` | VIP room 2 | `vector4(980.49, 59.08, 85.93, 148.0)` |
+| `fr_casino_slot_05` | Casino floor | `vector4(952.20, 53.86, 82.34, 78.0)` |
+| `fr_casino_slot_05` | Casino floor | `vector4(960.98, 71.23, 82.35, 353.0)` |
+| `fr_casino_slot_05` | Casino floor | `vector4(965.12, 46.54, 82.34, 208.0)` |
+| `fr_casino_slot_05` | Casino floor | `vector4(969.97, 46.22, 82.34, 148.0)` |
+| `fr_casino_slot_05` | VIP room 1 | `vector4(972.65, 43.65, 85.93, 328.0)` |
+| `fr_casino_slot_05` | VIP entrance | `vector4(972.68, 44.51, 81.83, 148.0)` |
+| `fr_casino_slot_05` | Casino floor | `vector4(975.90, 63.77, 82.34, 268.0)` |
+| `fr_casino_slot_05` | Casino floor | `vector4(978.32, 59.59, 82.34, 328.0)` |
+| `fr_casino_slot_05` | VIP room 2 | `vector4(979.86, 59.48, 85.93, 148.0)` |
+| `fr_casino_slot_05` | VIP entrance | `vector4(981.03, 57.89, 81.83, 328.0)` |
+| `fr_casino_slot_06` | Casino floor | `vector4(952.29, 54.57, 82.34, 88.0)` |
+| `fr_casino_slot_06` | Casino floor | `vector4(961.71, 71.28, 82.35, 8.0)` |
+| `fr_casino_slot_06` | Casino floor | `vector4(965.79, 46.83, 82.34, 203.0)` |
+| `fr_casino_slot_06` | VIP room 1 | `vector4(971.39, 44.44, 85.93, 328.0)` |
+| `fr_casino_slot_06` | Casino floor | `vector4(975.88, 63.03, 82.34, 273.0)` |
+| `fr_casino_slot_06` | VIP room 2 | `vector4(981.12, 58.69, 85.93, 148.0)` |
+| `fr_casino_slot_07` | Casino floor | `vector4(952.27, 55.28, 82.34, 93.0)` |
+| `fr_casino_slot_07` | Casino floor | `vector4(963.64, 72.21, 82.34, 38.0)` |
+| `fr_casino_slot_07` | Casino floor | `vector4(966.49, 47.09, 82.34, 193.0)` |
+| `fr_casino_slot_07` | Casino floor | `vector4(976.03, 62.32, 82.34, 288.0)` |
+| `ch_prop_casino_slot_02a` | Penthouse-floor bar | `vector4(939.66, 8.86, 115.19, 328.0)` |
+| `ch_prop_casino_slot_02a` | Penthouse-floor bar | `vector4(940.74, 8.19, 115.19, 328.0)` |
+| `ch_prop_casino_slot_03a` | Penthouse-floor bar | `vector4(940.59, 3.35, 115.19, 238.0)` |
+| `ch_prop_casino_slot_03a` | Penthouse-floor bar | `vector4(941.25, 4.40, 115.19, 238.0)` |
+| `ch_prop_casino_slot_05a` | Penthouse-floor bar | `vector4(935.19, 6.51, 115.19, 95.9)` |
+| `ch_prop_casino_slot_05a` | Penthouse-floor bar | `vector4(935.94, 3.97, 115.19, 119.3)` |
+| `ch_prop_casino_slot_07a` | Penthouse-floor bar | `vector4(935.56, 8.92, 115.19, 73.0)` |
+| `ch_prop_casino_slot_07a` | Penthouse-floor bar | `vector4(937.54, 2.00, 115.19, 142.8)` |
+| `ch_prop_casino_slot_07a` | Penthouse-floor bar | `vector4(940.00, 10.41, 115.19, 238.0)` |
+| `ch_prop_casino_slot_07a` | Penthouse-floor bar | `vector4(948.66, 4.94, 115.19, 58.0)` |
+| `vw_prop_casino_slot_06a` | Penthouse-floor bar | `vector4(941.60, 7.10, 115.19, 288.0)` |
+| `vw_prop_casino_slot_06a` | Penthouse-floor bar | `vector4(941.74, 5.68, 115.19, 263.0)` |
+
+</details>
+
+<details>
+
+<summary>Blackjack tables (16)</summary>
+
+| Model | Where | Position |
+| --- | --- | --- |
+| `fr_casino_blackjack` | Casino floor | `vector4(968.08, 71.35, 82.34, 353.0)` |
+| `fr_casino_blackjack` | Casino floor | `vector4(969.63, 50.07, 82.34, 223.0)` |
+| `fr_casino_blackjack` | Casino floor | `vector4(972.71, 53.67, 82.33, 238.0)` |
+| `fr_casino_blackjack` | Casino floor | `vector4(973.30, 68.14, 82.34, 308.0)` |
+| `fr_casino_blackjack` | Casino floor | `vector4(974.72, 58.10, 82.34, 253.0)` |
+| `fr_casino_blackjack_elit` | Casino floor | `vector4(957.96, 56.25, 82.34, 278.0)` |
+| `fr_casino_blackjack_elit` | Casino floor | `vector4(960.17, 58.54, 82.34, 173.0)` |
+| `fr_casino_blackjack_elit` | Casino floor | `vector4(960.27, 53.09, 82.34, 328.0)` |
+| `fr_casino_blackjack_elit` | Casino floor | `vector4(963.91, 52.20, 82.34, 18.0)` |
+| `fr_casino_blackjack_elit` | Casino floor | `vector4(965.28, 55.31, 82.34, 123.0)` |
+| `fr_casino_blackjack_elit` | VIP room 1 | `vector4(966.61, 44.42, 85.93, 13.0)` |
+| `fr_casino_blackjack_elit` | VIP room 1 | `vector4(969.25, 35.55, 85.93, 238.0)` |
+| `fr_casino_blackjack_elit` | VIP room 2 | `vector4(978.61, 63.25, 85.93, 98.0)` |
+| `fr_casino_blackjack_elit` | VIP room 2 | `vector4(987.57, 64.86, 85.93, 238.0)` |
+| `ch_prop_casino_blackjack_01b` | Penthouse-floor bar | `vector4(943.75, -0.44, 115.19, 169.0)` |
+| `ch_prop_casino_blackjack_01b` | Penthouse-floor bar | `vector4(947.54, 0.30, 115.19, 215.7)` |
+
+</details>
+
+<details>
+
+<summary>Roulette tables (15)</summary>
+
+| Model | Where | Position |
+| --- | --- | --- |
+| `fr_casino_roulette` | Casino floor | `vector4(953.29, 60.46, 82.34, 73.0)` |
+| `fr_casino_roulette` | Casino floor | `vector4(957.81, 67.91, 82.34, 43.0)` |
+| `fr_casino_roulette` | VIP entrance | `vector4(975.33, 48.72, 81.83, 328.0)` |
+| `fr_casino_roulette` | VIP entrance | `vector4(975.87, 44.65, 81.83, 93.0)` |
+| `fr_casino_roulette` | VIP entrance | `vector4(978.56, 53.87, 81.83, 328.0)` |
+| `fr_casino_roulette` | VIP entrance | `vector4(982.48, 54.64, 81.83, 203.0)` |
+| `fr_casino_roulette_elit` | Casino floor | `vector4(960.00, 61.67, 82.34, 148.0)` |
+| `fr_casino_roulette_elit` | Casino floor | `vector4(963.10, 62.88, 82.34, 298.0)` |
+| `fr_casino_roulette_elit` | Casino floor | `vector4(964.33, 66.25, 82.34, 198.0)` |
+| `fr_casino_roulette_elit` | VIP room 1 | `vector4(967.47, 39.82, 85.94, 238.0)` |
+| `fr_casino_roulette_elit` | Casino floor | `vector4(967.91, 59.58, 82.34, 358.0)` |
+| `fr_casino_roulette_elit` | Casino floor | `vector4(968.05, 65.14, 82.34, 148.0)` |
+| `fr_casino_roulette_elit` | Casino floor | `vector4(970.38, 62.14, 82.34, 98.0)` |
+| `fr_casino_roulette_elit` | VIP room 2 | `vector4(983.72, 65.79, 85.93, 238.0)` |
+| `ch_prop_casino_roulette_01b` | Penthouse-floor bar | `vector4(944.34, 3.91, 115.19, 22.7)` |
+
+</details>
+
+<details>
+
+<summary>Lucky wheel (1)</summary>
+
+| Model | Where | Position |
+| --- | --- | --- |
+| `prop_casino_lucky_wheel_01a` | Casino floor | `vector4(964.09, 59.16, 82.72, 58.0)` |
+
+</details>
+
+<details>
+
+<summary>Chip trays (12)</summary>
+
+| Model | Where | Position |
+| --- | --- | --- |
+| `ch_prop_chip_tray_01a` | Cashier | `vector4(945.10, 67.21, 83.20, 73.0)` |
+| `ch_prop_chip_tray_01a` | Cashier | `vector4(946.52, 69.73, 83.20, 58.0)` |
+| `ch_prop_chip_tray_01a` | Cashier | `vector4(948.49, 72.70, 83.20, 58.0)` |
+| `ch_prop_chip_tray_01a` | Cashier | `vector4(948.59, 72.59, 82.52, 43.0)` |
+| `ch_prop_chip_tray_01a` | Cashier | `vector4(949.16, 65.78, 83.13, 73.0)` |
+| `ch_prop_chip_tray_01a` | Cashier | `vector4(950.59, 67.54, 83.13, 53.0)` |
+| `ch_prop_chip_tray_01a` | Cashier | `vector4(951.58, 69.45, 83.13, 78.0)` |
+| `ch_prop_chip_tray_01b` | Cashier | `vector4(944.90, 66.87, 83.20, 43.0)` |
+| `ch_prop_chip_tray_01b` | Cashier | `vector4(946.74, 70.16, 83.20, 58.0)` |
+| `ch_prop_chip_tray_01b` | Cashier | `vector4(948.35, 72.36, 83.20, 58.0)` |
+| `ch_prop_chip_tray_01b` | Cashier | `vector4(948.98, 65.40, 83.13, 43.0)` |
+| `ch_prop_chip_tray_01b` | Cashier | `vector4(952.09, 70.98, 83.13, 73.0)` |
+
+</details>
 {% endtab %}
 
 {% tab title="Compatibility" %}
@@ -284,15 +399,40 @@ Merging Prompt Studio maps with each other in Vertex Hub is **completely free**.
 {% endtab %}
 
 {% tab title="Doorlock SQL" %}
-Ready-to-import **ox\_doorlock** config: the **10 entrance doors** of the hotel floor (4 LX suites, 4 ST suites, 2 penthouses). All of them use the door model `prompt_cas_roomdoor`.
+Ready-to-import **ox\_doorlock** config: **30 doors** across the casino, the main lobby, the garage, the stairwells and the hotel floor, including the 10 suite and penthouse entrances. Public doors start unlocked; staff, VIP and apartment doors start locked. Change `"state"` (1 = locked, 0 = unlocked) to suit your server.
 
-| Name | Where |
-| --- | --- |
-| `Diamond Casino LX-1` to `LX-4` | LX suites |
-| `Diamond Casino ST-1` to `ST-4` | ST suites |
-| `Diamond Casino PH-1`, `PH-2` | Penthouses |
-
-The coordinates of each door are in the **Room Styles** tab. Every door starts **locked**: set `"state":0` on any door you want unlocked by default.
+| Name | Door | Starts |
+| --- | --- | --- |
+| `Diamond Casino 2-1` | Main lobby: restaurant (double) | unlocked |
+| `Diamond Casino 2-2` | Main lobby: toilets (single) | unlocked |
+| `Diamond Casino 2-3` | Casino floor: cashier side room (single) | locked |
+| `Diamond Casino 2-4` | Casino floor: cashier back room (single) | locked |
+| `Diamond Casino 2-5` | Casino floor: cashier (single) | locked |
+| `Diamond Casino 3-1` | Casino floor: VIP room 1 (double) | locked |
+| `Diamond Casino 3-2` | Casino floor: VIP room 2 (double) | locked |
+| `Diamond Casino 5-1` | Hotel corridor: LX section (double) | unlocked |
+| `Diamond Casino 5-2` | Hotel corridor: ST section (double) | unlocked |
+| `Diamond Casino 5-3` | Hotel corridor: penthouse section (double) | unlocked |
+| `Diamond Casino 5-4` | Hotel corridor: stairwell (double) | unlocked |
+| `Diamond Casino E-1` | Stairwell: garage level (single) | locked |
+| `Diamond Casino E-2` | Garage lobby: sliding door to the garage (double) | unlocked |
+| `Diamond Casino E-3` | Stairwell: lobby level (single) | locked |
+| `Diamond Casino E-4` | Garage: vehicle exit (single, opens for vehicles) | unlocked |
+| `Diamond Casino E-5` | Garage: vehicle entrance (single, opens for vehicles) | unlocked |
+| `Diamond Casino E-6` | Main lobby: front entrance (double) | unlocked |
+| `Diamond Casino E-7` | Casino floor: entrance from the lobby (double) | unlocked |
+| `Diamond Casino E-8` | Hotel floor: stairwell door (double) | locked |
+| `Diamond Casino E-9` | Hotel corridor: bar (double) | unlocked |
+| `Diamond Casino LX-1` | Hotel floor: LX suite entrance (single) | locked |
+| `Diamond Casino LX-2` | Hotel floor: LX suite entrance (single) | locked |
+| `Diamond Casino LX-3` | Hotel floor: LX suite entrance (single) | locked |
+| `Diamond Casino LX-4` | Hotel floor: LX suite entrance (single) | locked |
+| `Diamond Casino PH-1` | Hotel floor: PH penthouse entrance (single) | locked |
+| `Diamond Casino PH-2` | Hotel floor: PH penthouse entrance (single) | locked |
+| `Diamond Casino ST-1` | Hotel floor: ST suite entrance (single) | locked |
+| `Diamond Casino ST-2` | Hotel floor: ST suite entrance (single) | locked |
+| `Diamond Casino ST-3` | Hotel floor: ST suite entrance (single) | locked |
+| `Diamond Casino ST-4` | Hotel floor: ST suite entrance (single) | locked |
 
 {% hint style="info" %}
 The ids use `DEFAULT`, so the SQL never collides with doors you already have. Import it as is.
@@ -300,10 +440,30 @@ The ids use `DEFAULT`, so the SQL never collides with doors you already have. Im
 
 <details>
 
-<summary>Diamond Casino & Penthouse — ox_doorlock SQL (10 doors)</summary>
+<summary>Diamond Casino & Penthouse — ox_doorlock SQL (30 doors)</summary>
 
 ```sql
 INSERT INTO `ox_doorlock` (`id`, `name`, `data`) VALUES
+	(DEFAULT, 'Diamond Casino 2-1', '{"doors":[{"model":-1499035692,"heading":293,"coords":{"x":938.5164184570312,"y":19.273330688476562,"z":82.40355682373047}},{"model":-1499035692,"heading":113,"coords":{"x":937.3056030273438,"y":22.125913619995117,"z":82.4044418334961}}],"coords":{"x":937.9110107421875,"y":20.699623107910156,"z":82.40399932861328},"state":0,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino 2-2', '{"model":-1064993900,"heading":328,"doors":false,"coords":{"x":942.6865844726562,"y":18.16868019104004,"z":82.18714141845703},"state":0,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino 2-3', '{"model":-1664688541,"heading":238,"doors":false,"coords":{"x":943.1475830078125,"y":61.563209533691406,"z":83.44740295410156},"state":1,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino 2-4', '{"model":-1611431070,"heading":238,"doors":false,"coords":{"x":945.2216796875,"y":65.11590576171875,"z":83.45877075195312},"state":1,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino 2-5', '{"model":-1664688541,"heading":328,"doors":false,"coords":{"x":948.4215087890625,"y":59.655731201171875,"z":83.45877838134766},"state":1,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino 3-1', '{"doors":[{"model":-1163919249,"heading":58,"coords":{"x":974.4107666015625,"y":42.06694793701172,"z":87.17631530761719}},{"model":-1163919249,"heading":238,"coords":{"x":973.1166381835938,"y":39.99589920043945,"z":87.17631530761719}}],"coords":{"x":973.763671875,"y":41.03142166137695,"z":87.17631530761719},"state":1,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino 3-2', '{"doors":[{"model":-1163919249,"heading":58,"coords":{"x":985.2610473632812,"y":59.45122528076172,"z":87.17024993896484}},{"model":-1163919249,"heading":238,"coords":{"x":983.9671630859375,"y":57.380672454833984,"z":87.17024993896484}}],"coords":{"x":984.6140747070312,"y":58.415950775146484,"z":87.17024993896484},"state":1,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino 5-1', '{"doors":[{"model":1226684428,"heading":148,"coords":{"x":964.8327026367188,"y":38.217098236083984,"z":116.33991241455078}},{"model":1226684428,"heading":328,"coords":{"x":962.6263427734375,"y":39.59574508666992,"z":116.33991241455078}}],"coords":{"x":963.7295532226562,"y":38.90642166137695,"z":116.33991241455078},"state":0,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino 5-2', '{"doors":[{"model":1226684428,"heading":328,"coords":{"x":972.0136108398438,"y":54.61836624145508,"z":116.33991241455078}},{"model":1226684428,"heading":148,"coords":{"x":974.2198486328125,"y":53.23972702026367,"z":116.33991241455078}}],"coords":{"x":973.11669921875,"y":53.929046630859375,"z":116.33991241455078},"state":0,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino 5-3', '{"doors":[{"model":1226684428,"heading":148,"coords":{"x":976.1884765625,"y":64.88990783691406,"z":116.33991241455078}},{"model":1226684428,"heading":328,"coords":{"x":973.9822387695312,"y":66.26850891113281,"z":116.33991241455078}}],"coords":{"x":975.0853881835938,"y":65.57920837402344,"z":116.33991241455078},"state":0,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino 5-4', '{"doors":[{"model":1226684428,"heading":58,"coords":{"x":975.1812133789062,"y":61.1902961730957,"z":116.33991241455078}},{"model":1226684428,"heading":238,"coords":{"x":976.559814453125,"y":63.3964958190918,"z":116.33991241455078}}],"coords":{"x":975.8705444335938,"y":62.29339599609375,"z":116.33991241455078},"state":0,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino E-1', '{"model":-2085699337,"heading":328,"doors":false,"coords":{"x":938.8954467773438,"y":68.63873291015625,"z":71.03131103515625},"state":1,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino E-2', '{"doors":[{"model":-1215252010,"heading":58,"coords":{"x":954.179931640625,"y":64.8543930053711,"z":71.13936614990234}},{"model":-1215252010,"heading":238,"coords":{"x":953.0226440429688,"y":63.00236511230469,"z":71.13936614990234}}],"coords":{"x":953.6012573242188,"y":63.92837905883789,"z":71.13936614990234},"state":0,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino E-3', '{"model":-2085699337,"heading":328,"doors":false,"coords":{"x":936.5297241210938,"y":52.214073181152344,"z":81.22000122070312},"state":1,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino E-4', '{"model":1949736236,"heading":328,"doors":false,"coords":{"x":936.9801635742188,"y":2.254486083984375,"z":79.7138671875},"state":0,"maxDistance":6,"auto":true}'),
+	(DEFAULT, 'Diamond Casino E-5', '{"model":77072192,"heading":58,"doors":false,"coords":{"x":971.2160034179688,"y":9.098028182983398,"z":81.93959045410156},"state":0,"maxDistance":6,"auto":true}'),
+	(DEFAULT, 'Diamond Casino E-6', '{"doors":[{"model":-1012145802,"heading":238,"coords":{"x":924.8531494140625,"y":44.91129684448242,"z":81.47595977783203}},{"model":1578547145,"heading":58,"coords":{"x":926.38671875,"y":47.365440368652344,"z":81.47595977783203}}],"coords":{"x":925.6199340820312,"y":46.138370513916016,"z":81.47595977783203},"state":0,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino E-7', '{"doors":[{"model":-779979170,"heading":328,"coords":{"x":957.0221557617188,"y":45.535579681396484,"z":83.71495056152344}},{"model":-779979170,"heading":148,"coords":{"x":954.7041015625,"y":46.98591232299805,"z":83.71665954589844}}],"coords":{"x":955.8630981445312,"y":46.260746002197266,"z":83.71580505371094},"state":0,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino E-8', '{"doors":[{"model":1226684428,"heading":238,"coords":{"x":968.9841918945312,"y":64.343505859375,"z":112.69895935058594}},{"model":1226684428,"heading":58,"coords":{"x":967.6055908203125,"y":62.137306213378906,"z":112.69895935058594}}],"coords":{"x":968.2948608398438,"y":63.24040603637695,"z":112.69895935058594},"state":1,"maxDistance":2}'),
+	(DEFAULT, 'Diamond Casino E-9', '{"doors":[{"model":1226684428,"heading":148,"coords":{"x":951.183349609375,"y":16.37364387512207,"z":116.33991241455078}},{"model":1226684428,"heading":328,"coords":{"x":948.97705078125,"y":17.752281188964844,"z":116.33991241455078}}],"coords":{"x":950.0802001953125,"y":17.062963485717773,"z":116.33991241455078},"state":0,"maxDistance":2}'),
 	(DEFAULT, 'Diamond Casino LX-1', '{"model":216131646,"heading":58,"doors":false,"coords":{"x":957.3958129882812,"y":32.24245834350586,"z":116.34678649902344},"state":1,"maxDistance":2}'),
 	(DEFAULT, 'Diamond Casino LX-2', '{"model":216131646,"heading":58,"doors":false,"coords":{"x":950.4122314453125,"y":21.066287994384766,"z":116.34678649902344},"state":1,"maxDistance":2}'),
 	(DEFAULT, 'Diamond Casino LX-3', '{"model":216131646,"heading":238,"doors":false,"coords":{"x":957.326171875,"y":25.057231903076172,"z":116.34678649902344},"state":1,"maxDistance":2}'),
@@ -323,7 +483,8 @@ INSERT INTO `ox_doorlock` (`id`, `name`, `data`) VALUES
 There are no scripts, exports or commands: the map is data only.
 
 * **Entity sets** (room styles): `entity_set_5` / `entity_set_6` (LX suites), `entity_set_1` / `entity_set_2` (ST suites), `entity_set_3` / `entity_set_4` (penthouses). The first of each pair is the default, set by the map.
-* **Finding a suite's interior:** `GetInteriorAtCoords` with its "Inside the entrance" point from the **Room Styles** tab.
+* **Finding a suite's interior:** `GetInteriorAtCoordsWithType` with the suite's position and interior type from the **Room Styles** snippet (`cas_lx_shell_col`, `cas_st_room_shell_col`, `cas_ph_shell_col`).
+* **Casino game props** (slots, tables, lucky wheel) with their positions: **Casino Props** tab.
 * **Entrance door model:** `prompt_cas_roomdoor` (ytyp `prompt_cas_doors.ytyp` in `casinopenthouse_1`).
 {% endtab %}
 
