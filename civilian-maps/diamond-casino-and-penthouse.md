@@ -35,7 +35,7 @@
 {% update date="2026-12-12" %}
 ## One resource and vents (v1.0.0)
 
-* New Portal asset **Prompt's - Diamond Casino**. The whole map is now one resource: `prompt_diamond_casino` (`prompt_diamond_casino_enhanced` on FiveM Enhanced).
+* New Portal asset **Prompt's - Diamond Casino**: `prompt_diamond_casino` (`prompt_diamond_casino_enhanced` on FiveM Enhanced).
 * Vent animations (`prompt_casino_vents`): remove the vent covers in the ducts above the casino and drop down into the rooms below, synced for every player, with sounds.
 * Garage and outside wall grilles: pull the grille out and set it aside to open the way into the ducts, put it back when you leave.
 * Heist ready: exports, events and hooks for every vent action (lock vents, require jobs or items, run your own minigame first). See the **Vents** tab.
@@ -77,9 +77,6 @@ Drag and drop them inside your `resources` directory, for example into a `[Diamo
 **Casino games and Texas Hold'em:** download [**Prompt's - Casino Scripts**](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Prompt%27s+-+Casino+Scripts) too. It holds `ovr_casino_prompt` (casino games by Override Studio) and `prompt_poker_texas_holdem_script`, for FiveM Legacy and Enhanced.
 {% endhint %}
 
-{% hint style="warning" %}
-**Updating from an older version?** Delete the old `casinopenthouse_1`, `int_casino_1` and `diamond_vent` folders first. They are all inside `prompt_diamond_casino` now, and the old copies would load twice.
-{% endhint %}
 {% endstep %}
 
 {% step %}
@@ -110,8 +107,6 @@ ensure prompt_casino_vents
 ensure ovr_casino_prompt
 ensure prompt_poker_texas_holdem_script
 ```
-
-Never start `prompt_diamond_casino` and `prompt_diamond_casino_enhanced` together.
 {% endtab %}
 {% endtabs %}
 {% endstep %}
@@ -794,15 +789,7 @@ The map itself is data only: no scripts, exports or commands. The vent exports, 
 
 <summary>The interiors don't load, or props are missing</summary>
 
-Check `sv_enforceGameBuild` in your `server.cfg`: the map needs **2372 or newer**. Make sure the map is started (`ensure prompt_diamond_casino`, or `prompt_diamond_casino_enhanced` on Enhanced), that the old `casinopenthouse_1`, `int_casino_1` and `diamond_vent` folders are gone, and do a full server restart.
-
-</details>
-
-<details>
-
-<summary>A wall or collision blocks a suite doorway after updating</summary>
-
-An old resource is still there. Delete the old `casinopenthouse_1`, `int_casino_1` and `diamond_vent` folders: everything is inside `prompt_diamond_casino` now.
+Check `sv_enforceGameBuild` in your `server.cfg`: the map needs **2372 or newer**. Make sure the map is started (`ensure prompt_diamond_casino`, or `prompt_diamond_casino_enhanced` on Enhanced), and do a full server restart.
 
 </details>
 
