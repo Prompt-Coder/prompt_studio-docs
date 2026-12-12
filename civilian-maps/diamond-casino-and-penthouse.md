@@ -444,7 +444,32 @@ remove = {
 ```
 {% endcode %}
 
-Vents are listed in `Config.Vents`. Each one has an `id`, a `type` (`'floor'`, `'wall_hi'`, `'wall_lo'`), its `coords` and `yaw`, and the `actions` players may start there.
+All four actions with their defaults (label = key in `localization/`, icon, target reach, access rules):
+
+{% code title="config.lua" %}
+```lua
+Config.Actions = {
+    remove  = { label = 'action_remove',  icon = 'fa-solid fa-screwdriver-wrench',         distance = 2.0, access = {} },
+    drop    = { label = 'action_drop',    icon = 'fa-solid fa-person-falling',             distance = 2.0, access = {} },
+    putback = { label = 'action_putback', icon = 'fa-solid fa-rotate-left',                distance = 2.0, access = {} },
+    enter   = { label = 'action_enter',   icon = 'fa-solid fa-person-walking-arrow-right', distance = 2.0, access = {} },
+}
+```
+{% endcode %}
+
+Vents are listed in `Config.Vents`. Each one has an `id`, a `type` (`'floor'`, `'wall_hi'`, `'wall_lo'`), its `coords` and `yaw`, and the `actions` players may start there (leave `actions` out for every action of the type):
+
+{% code title="config.lua" %}
+```lua
+Config.Vents = {
+    { id = 'vault',      label = 'vault',          type = 'floor',   coords = vec3(947.749, 56.253, 85.965), yaw = -32.0, face = 'y',     actions = { 'remove', 'drop' } },
+    { id = 'ceil_n',     label = 'casino ceiling', type = 'floor',   coords = vec3(945.433, 62.366, 85.965), yaw = -32.0, face = 'x',     actions = { 'remove', 'drop' } },
+    { id = 'ceil_far_n', label = 'casino ceiling', type = 'floor',   coords = vec3(949.165, 68.339, 85.965), yaw = -32.0, face = 'x',     actions = { 'remove', 'drop' } },
+    { id = 'garage',     label = 'garage wall',    type = 'wall_hi', coords = vec3(949.514, 51.880, 71.659), yaw = 58.0,  face = 'front', actions = { 'remove', 'putback', 'enter' } },
+    { id = 'outside',    label = 'outside wall',   type = 'wall_lo', coords = vec3(982.538, 26.626, 81.500), yaw = 58.0,  face = 'front', actions = { 'remove', 'putback', 'enter' } },
+}
+```
+{% endcode %}
 
 </details>
 
@@ -466,6 +491,8 @@ local vents = exports.prompt_casino_vents
 | `GetVentState(id)` | `table` or `nil` | `{ removed, locked, busy, action, removedAt, resetAt }` |
 | `GetVents()` | `table` | `{ { id, label, type, coords, actions, state }, ... }` |
 | `SetVentLocked(id, locked)` | `ok, reason` | `true` hides the options and refuses actions by players |
+
+In the state, `busy` is the server id of the player in an action and `action` is `'remove'`, `'drop'`, `'putback'` or `'enter'`. The events and hooks use the same action names.
 
 {% code title="server.lua" %}
 ```lua
@@ -499,6 +526,13 @@ CreateThread(function()
     local id = exports.prompt_casino_vents:GetNearestVent(2.0)
     if id and lib.skillCheck({ 'easy', 'medium' }) then
         local ok, reason = exports.prompt_casino_vents:StartAction(id, 'remove')
+    end
+end)
+
+-- climb in through the open outside grille (same checks as the target option)
+CreateThread(function()
+    if exports.prompt_casino_vents:GetNearestVent(2.0) == 'outside' then
+        local ok, reason = exports.prompt_casino_vents:StartAction('outside', 'enter')
     end
 end)
 ```
@@ -563,6 +597,11 @@ return {
     },
     entries = {
         ['vault'] = { resetMinutes = function(ctx) return 0 end },   -- your heist script closes it
+        ['outside'] = {
+            canUse = function(ctx)                                     -- climbing in only after the alarm is cut
+                if ctx.action == 'enter' and not exports.my_heist:AlarmOff() then return false, 'The alarm is still on' end
+            end,
+        },
     },
 }
 ```
@@ -745,6 +784,9 @@ The map itself is data only: no scripts, exports or commands. The vent exports, 
 * **Casino game props** (slots, tables, lucky wheel base, all GTA models) with their positions: **Casino Props** tab.
 * **Vent models:** `prompt_casino_vaultvent` (duct floor cover) and `prompt_casino_vaultvent_large` (wall grille) are placed by the map. Their moving copies (`_anim`) and the clip dictionary `prompt@casino_vent` are in `prompt_casino_vents`.
 * **Entrance door model:** `prompt_cas_roomdoor` (ytyp `prompt_cas_doors.ytyp` in `prompt_diamond_casino`).
+* **Vent clips:** dictionary `prompt@casino_vent` in `prompt_casino_vents`: `vent_remove`, `vent_drop` (floor covers), `wall_remove_hi` / `_lo`, `wall_putback_hi` / `_lo`, `wall_enter_hi` / `_lo` (garage = `hi`, outside = `lo`). The dictionary is not encrypted.
+* **Casino texture dictionaries:** `prompt_diamond_casino_lobby`, `_garage`, `_floor`, `_stairs` and `_outdoor`, each with `prompt_diamond_casino_shared` as its parent (`data/gtxd.meta`, `GTXD_PARENTING_DATA`). Keep these names when you merge or edit the casino models.
+* **Hotel floor audio:** occlusion files in `stream/casinopenthouse_1/occlusion/` (one `.ymt` per placement of the corridor, bar, suites and penthouses; the file name comes from the placement's position) and room settings in `audio/prompt_diamond_casino_game.dat151.rel` (`AUDIO_GAMEDATA`).
 {% endtab %}
 
 {% tab title="Troubleshooting & Support" %}
