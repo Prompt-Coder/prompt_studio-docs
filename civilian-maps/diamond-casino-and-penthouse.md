@@ -409,6 +409,24 @@ An open vent closes by itself after `Config.ResetMinutes` (30 by default; `0` = 
 
 <details>
 
+<summary>🎬 Animations</summary>
+
+<figure><img src="../.gitbook/assets/diamond-vent-floor-remove.gif" alt="Floor cover: remove"><figcaption><p>Floor cover: remove</p></figcaption></figure>
+
+<figure><img src="../.gitbook/assets/diamond-vent-floor-drop.gif" alt="Floor cover: drop into the room below"><figcaption><p>Floor cover: drop into the room below</p></figcaption></figure>
+
+<figure><img src="../.gitbook/assets/diamond-vent-garage-remove.gif" alt="Garage wall grille: remove"><figcaption><p>Garage wall grille: remove</p></figcaption></figure>
+
+<figure><img src="../.gitbook/assets/diamond-vent-outside-remove.gif" alt="Outside wall grille: remove"><figcaption><p>Outside wall grille: remove</p></figcaption></figure>
+
+<figure><img src="../.gitbook/assets/diamond-vent-garage-enter.gif" alt="Garage wall grille: climb in"><figcaption><p>Garage wall grille: climb in</p></figcaption></figure>
+
+<figure><img src="../.gitbook/assets/diamond-vent-outside-enter.gif" alt="Outside wall grille: climb in"><figcaption><p>Outside wall grille: climb in</p></figcaption></figure>
+
+</details>
+
+<details>
+
 <summary>Config</summary>
 
 All in `config.lua`:
