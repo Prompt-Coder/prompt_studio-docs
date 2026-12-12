@@ -26,6 +26,13 @@
 
 {% updates format="full" %}
 {% update date="2026-12-12" %}
+## Climb in and lighter textures (v1.0.1)
+
+* Climb in: players climb through the open garage and outside wall grilles into the vent ducts (`prompt_casino_vents` 1.0.0).
+* Casino textures split by area (main lobby, garages, casino floor, stairs, outside) with one shared parent: each area loads much less texture memory.
+* Fixed: two bar wall models were shipped twice.
+{% endupdate %}
+{% update date="2026-12-12" %}
 ## One resource and vents (v1.0.0)
 
 * New Portal asset **Prompt's - Diamond Casino**. The whole map is now one resource: `prompt_diamond_casino` (`prompt_diamond_casino_enhanced` on FiveM Enhanced).
@@ -393,20 +400,17 @@ The map places the wheel's base, as GTA's own casino does. The wheel itself (`vw
 | `vault` | Duct floor cover | `remove`, `drop` | `947.749, 56.253, 85.965` |
 | `ceil_n` | Duct floor cover | `remove`, `drop` | `945.433, 62.366, 85.965` |
 | `ceil_far_n` | Duct floor cover | `remove`, `drop` | `949.165, 68.339, 85.965` |
-| `garage` | Wall grille, garage | `remove`, `putback` | `949.514, 51.880, 71.659` |
-| `outside` | Wall grille, outside | `remove`, `putback` | `982.538, 26.626, 81.500` |
+| `garage` | Wall grille, garage | `remove`, `putback`, `enter` | `949.514, 51.880, 71.659` |
+| `outside` | Wall grille, outside | `remove`, `putback`, `enter` | `982.538, 26.626, 81.500` |
 
 | Action | What happens |
 | --- | --- |
 | `remove` | Floor cover: lifted out and laid beside the hole. Wall grille: pulled out, carried aside and leaned on the wall. The vent is open. |
 | `drop` | Open floor vent: the player drops through into the room below. The vent stays open. |
 | `putback` | Open wall grille: picked up from the wall and pushed back into its frame. The vent is closed. |
+| `enter` | Open wall grille: the player climbs over the lip into the duct and walks in. The vent stays open. |
 
 An open vent closes by itself after `Config.ResetMinutes` (30 by default; `0` = never). The view inside the ducts is first person.
-
-{% hint style="info" %}
-Climbing in through an open wall grille comes in a later update of `prompt_casino_vents`.
-{% endhint %}
 
 <details>
 
