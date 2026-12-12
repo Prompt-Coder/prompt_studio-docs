@@ -9,6 +9,14 @@ This massive custom interior spans **3 levels:**
 * **Underground Triad HQ** — A fully illegal operation hidden behind a secretive entrance
 
 {% updates format="full" %}
+{% update date="2026-12-12" tags="script" %}
+## <i class="fa-cards">:cards:</i> Casino Scripts: one download for every casino map
+
+The casino games (the limited version by Override Studio) and the Texas Hold'em script now come in one Portal download for all Prompt casino maps: [**Prompt's - Casino Scripts**](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Prompt%27s+-+Casino+Scripts). Version 1.6.1 adds the Diamond Casino and FiveM Enhanced.
+
+**Coming from "Prompt's - Chinese Casino \[Scripts]"?** Download the new asset and replace both folders (`ovr_casino_prompt` and `prompt_poker_texas_holdem_script`). The folder names and your server.cfg stay the same.
+{% endupdate %}
+
 {% update date="2026-06-08" tags="script" %}
 ## <i class="fa-cards">:cards:</i> Added Casino Script
 
@@ -73,6 +81,10 @@ When done, the full path should look like this:
 
 <pre><code><strong>resources/prompt_chinese_casino
 </strong></code></pre>
+
+{% hint style="info" %}
+**Casino games and Texas Hold'em:** download [**Prompt's - Casino Scripts**](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Prompt%27s+-+Casino+Scripts) too (`ovr_casino_prompt` and `prompt_poker_texas_holdem_script`, FiveM Legacy and Enhanced).
+{% endhint %}
 {% endstep %}
 
 {% step %}

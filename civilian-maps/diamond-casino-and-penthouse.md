@@ -1,13 +1,9 @@
----
-hidden: true
----
-
 # 🎰 Diamond Casino & Penthouse
 
 **Diamond Casino & Penthouse** rebuilds the Diamond Casino in Vinewood as walk-in interiors: the casino floor, the main lobby, the underground garage and its lobby, and a hotel floor on the top with suites and penthouses that you enter through real doors from the hallway.
 
 {% hint style="info" %}
-**The map has no dependencies.** The server needs **game build 2372 or newer** (`sv_enforceGameBuild 2372`): the interiors use props from the Casino, Cayo Perico and Los Santos Tuners updates. **ox\_doorlock** is only needed for the door lock SQL. The two included scripts are optional: the vent animations need **ox\_lib** and OneSync (and **ox\_target** or **qb-target** for the built-in options), the casino games need **ox\_lib**.
+**The map has no dependencies.** The server needs **game build 2372 or newer** (`sv_enforceGameBuild 2372`): the interiors use props from the Casino, Cayo Perico and Los Santos Tuners updates. **ox\_doorlock** is only needed for the door lock SQL. The included vent animations are optional and need **ox\_lib** and OneSync (and **ox\_target** or **qb-target** for the built-in options). The casino games and Texas Hold'em are the separate [**Prompt's - Casino Scripts**](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Prompt%27s+-+Casino+Scripts) download (**ox\_lib**).
 {% endhint %}
 
 <details>
@@ -30,14 +26,15 @@ hidden: true
 
 {% updates format="full" %}
 {% update date="2026-12-12" %}
-## One resource, vents and casino games (v1.3.0)
+## One resource and vents (v1.0.0)
 
-* The whole map is now one resource: `prompt_diamond_casino` (`prompt_diamond_casino_enhanced` on FiveM Enhanced).
+* New Portal asset **Prompt's - Diamond Casino**. The whole map is now one resource: `prompt_diamond_casino` (`prompt_diamond_casino_enhanced` on FiveM Enhanced).
 * Vent animations (`prompt_casino_vents`): remove the vent covers in the ducts above the casino and drop down into the rooms below, synced for every player, with sounds.
 * Garage and outside wall grilles: pull the grille out and set it aside to open the way into the ducts, put it back when you leave.
 * Heist ready: exports, events and hooks for every vent action (lock vents, require jobs or items, run your own minigame first). See the **Vents** tab.
 * The casino game props are now the GTA models (slots, blackjack and roulette tables, lucky wheel base), so casino scripts find them. New names and positions in the **Casino Props** tab.
-* Casino games included (`ovr_casino_prompt` by Override Studio).
+* Casino games (Override Studio) and Texas Hold'em: the separate [**Prompt's - Casino Scripts**](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Prompt%27s+-+Casino+Scripts) download, on FiveM Legacy and Enhanced.
+* Hotel floor audio: sound is muffled through the suite and penthouse doors to the corridor, and through walls and windows.
 * First-person view inside the vent ducts.
 * Fixed: the penthouse still carried a second copy of the casino exterior collision.
 {% endupdate %}
@@ -60,15 +57,18 @@ hidden: true
 {% step %}
 #### Step 1 — Install the map
 
-Download the resource from the [CFX Portal](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Diamond).
+Download **Prompt's - Diamond Casino** from the [CFX Portal](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Prompt%27s+-+Diamond+Casino).
 
 | Resource | Contains |
 | --- | --- |
 | `prompt_diamond_casino` | The map: casino floor, main lobby, garage and garage lobby, hotel floor with the suites and penthouses, vent ducts (`prompt_diamond_casino_enhanced` on FiveM Enhanced) |
 | `prompt_casino_vents` | Optional: the vent animations (remove a cover and drop down; remove or put back the garage and outside wall grilles) with exports, events and hooks for heist scripts |
-| `ovr_casino_prompt` | Optional: casino games by Override Studio (FiveM Legacy) |
 
 Drag and drop them inside your `resources` directory, for example into a `[Diamond_Casino]` folder.
+
+{% hint style="info" %}
+**Casino games and Texas Hold'em:** download [**Prompt's - Casino Scripts**](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Prompt%27s+-+Casino+Scripts) too. It holds `ovr_casino_prompt` (casino games by Override Studio) and `prompt_poker_texas_holdem_script`, for FiveM Legacy and Enhanced.
+{% endhint %}
 
 {% hint style="warning" %}
 **Updating from an older version?** Delete the old `casinopenthouse_1`, `int_casino_1` and `diamond_vent` folders first. They are all inside `prompt_diamond_casino` now, and the old copies would load twice.
@@ -86,6 +86,7 @@ Start them in this order, after ox\_lib and ox\_target (the casino games look fo
 ensure prompt_diamond_casino
 ensure prompt_casino_vents
 ensure ovr_casino_prompt
+ensure prompt_poker_texas_holdem_script
 ```
 
 Make sure your game build is **2372 or newer**:
@@ -99,6 +100,8 @@ sv_enforceGameBuild 2372
 ```cfg
 ensure prompt_diamond_casino_enhanced
 ensure prompt_casino_vents
+ensure ovr_casino_prompt
+ensure prompt_poker_texas_holdem_script
 ```
 
 Never start `prompt_diamond_casino` and `prompt_diamond_casino_enhanced` together.
@@ -147,7 +150,7 @@ A duct above the casino with covers you remove to drop down into the rooms below
 
 #### 🎲 Casino games
 
-The slots, tables and lucky wheel are the GTA models, ready for casino scripts (see the **Casino Props** tab). The included `ovr_casino_prompt` by Override Studio runs the games.
+The slots, tables and lucky wheel are the GTA models, ready for casino scripts (see the **Casino Props** tab). The casino games by Override Studio and Texas Hold'em come in the separate [**Prompt's - Casino Scripts**](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Prompt%27s+-+Casino+Scripts) download.
 
 {% endtab %}
 
@@ -212,7 +215,7 @@ Each suite is its own interior, so switching one suite doesn't change the others
 {% endtab %}
 
 {% tab title="Casino Props" %}
-World positions of the casino game props, for minigame and target scripts. Since v1.3.0 they are all GTA models, so casino scripts that look for the GTA slot, table and wheel models find them. Each line is `vector4(x, y, z, heading)` of the prop itself (its base, on the floor).
+World positions of the casino game props, for minigame and target scripts. Since v1.0.0 they are all GTA models, so casino scripts that look for the GTA slot, table and wheel models find them. Each line is `vector4(x, y, z, heading)` of the prop itself (its base, on the floor).
 
 <details>
 
@@ -355,7 +358,7 @@ World positions of the casino game props, for minigame and target scripts. Since
 | `vw_prop_vw_luckywheel_01a` | Casino floor | `vector4(964.09, 59.16, 82.72, 58.0)` |
 
 {% hint style="info" %}
-The map places the wheel's base, as GTA's own casino does. The wheel itself (`vw_prop_vw_luckywheel_02a`) is spawned by the lucky wheel script: the included `ovr_casino_prompt` does this. Without such a script only the base stands.
+The map places the wheel's base, as GTA's own casino does. The wheel itself (`vw_prop_vw_luckywheel_02a`) is spawned by the lucky wheel script: `ovr_casino_prompt` from [**Prompt's - Casino Scripts**](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Prompt%27s+-+Casino+Scripts) does this. Without such a script only the base stands.
 {% endhint %}
 
 </details>
@@ -400,6 +403,10 @@ The map places the wheel's base, as GTA's own casino does. The wheel itself (`vw
 | `putback` | Open wall grille: picked up from the wall and pushed back into its frame. The vent is closed. |
 
 An open vent closes by itself after `Config.ResetMinutes` (30 by default; `0` = never). The view inside the ducts is first person.
+
+{% hint style="info" %}
+Climbing in through an open wall grille comes in a later update of `prompt_casino_vents`.
+{% endhint %}
 
 <details>
 
@@ -781,7 +788,7 @@ Start `prompt_casino_vents` after ox\_lib and your target resource, and check `C
 
 <summary>My casino script doesn't find the slots, tables or lucky wheel</summary>
 
-Since v1.3.0 the map uses the GTA models (names in the **Casino Props** tab). Update your script's model list to them. The lucky wheel itself is spawned by the script, on top of the base the map places.
+Since v1.0.0 the map uses the GTA models (names in the **Casino Props** tab). Update your script's model list to them. The lucky wheel itself is spawned by the script, on top of the base the map places.
 
 </details>
 
