@@ -7,7 +7,7 @@ hidden: true
 **Diamond Casino & Penthouse** rebuilds the Diamond Casino in Vinewood as walk-in interiors: the casino floor, the main lobby, the underground garage and its lobby, and a hotel floor on the top with suites and penthouses that you enter through real doors from the hallway.
 
 {% hint style="info" %}
-**Map only.** No scripts, no framework, no dependencies. The server needs **game build 2372 or newer** (`sv_enforceGameBuild 2372`): the interiors use props from the Casino, Cayo Perico and Los Santos Tuners updates. **ox\_doorlock** is only needed for the door lock SQL.
+**The map has no dependencies.** The server needs **game build 2372 or newer** (`sv_enforceGameBuild 2372`): the interiors use props from the Casino, Cayo Perico and Los Santos Tuners updates. **ox\_doorlock** is only needed for the door lock SQL. The two included scripts are optional: the vent animations need **ox\_lib** and OneSync (and **ox\_target** or **qb-target** for the built-in options), the casino games need **ox\_lib**.
 {% endhint %}
 
 <details>
@@ -29,6 +29,18 @@ hidden: true
 </details>
 
 {% updates format="full" %}
+{% update date="2026-12-12" %}
+## One resource, vents and casino games (v1.3.0)
+
+* The whole map is now one resource: `prompt_diamond_casino` (`prompt_diamond_casino_enhanced` on FiveM Enhanced).
+* Vent animations (`prompt_casino_vents`): remove the vent covers in the ducts above the casino and drop down into the rooms below, synced for every player, with sounds.
+* Garage and outside wall grilles: pull the grille out and set it aside to open the way into the ducts, put it back when you leave.
+* Heist ready: exports, events and hooks for every vent action (lock vents, require jobs or items, run your own minigame first). See the **Vents** tab.
+* The casino game props are now the GTA models (slots, blackjack and roulette tables, lucky wheel base), so casino scripts find them. New names and positions in the **Casino Props** tab.
+* Casino games included (`ovr_casino_prompt` by Override Studio).
+* First-person view inside the vent ducts.
+* Fixed: the penthouse still carried a second copy of the casino exterior collision.
+{% endupdate %}
 {% update date="2026-10-08" %}
 ## Walkable apartments (v1.1.0)
 
@@ -50,34 +62,31 @@ hidden: true
 
 Download the resource from the [CFX Portal](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Diamond).
 
-After downloading, **you will get one folder with three resources inside**:
-
-<pre><code><strong>[Diamond_Casino]
-</strong></code></pre>
-
 | Resource | Contains |
 | --- | --- |
-| `int_casino_1` | Casino floor, main lobby, garage, garage lobby and stairs, plus the casino building edits (front entrance, collision) |
-| `casinopenthouse_1` | Hotel floor: corridor, bar, LX and ST suites, two penthouses, their entrance doors |
-| `diamond_vent` | Vent interior |
+| `prompt_diamond_casino` | The map: casino floor, main lobby, garage and garage lobby, hotel floor with the suites and penthouses, vent ducts (`prompt_diamond_casino_enhanced` on FiveM Enhanced) |
+| `prompt_casino_vents` | Optional: the vent animations (remove a cover and drop down; remove or put back the garage and outside wall grilles) with exports, events and hooks for heist scripts |
+| `ovr_casino_prompt` | Optional: casino games by Override Studio (FiveM Legacy) |
 
-Drag and drop the **whole folder** inside your `resources` directory. When done, the path should look like this:
-
-<pre><code><strong>resources/[Diamond_Casino]
-</strong></code></pre>
+Drag and drop them inside your `resources` directory, for example into a `[Diamond_Casino]` folder.
 
 {% hint style="warning" %}
-**Updating from an older version?** Replace the whole `[Diamond_Casino]` folder. If you copy files over an old install instead, delete `casinopenthouse_1/stream/interiors/basev/hei_ch3_12_8.ybn`: that collision now ships only once, in `int_casino_1`.
+**Updating from an older version?** Delete the old `casinopenthouse_1`, `int_casino_1` and `diamond_vent` folders first. They are all inside `prompt_diamond_casino` now, and the old copies would load twice.
 {% endhint %}
 {% endstep %}
 
 {% step %}
 #### Step 2 — Add to your server.cfg
 
+Start them in this order, after ox\_lib and ox\_target (the casino games look for the map when they start):
+
 {% tabs %}
 {% tab title="FiveM (GTA V Legacy)" %}
-<pre class="language-cfg"><code class="lang-cfg"><strong>ensure [Diamond_Casino]
-</strong></code></pre>
+```cfg
+ensure prompt_diamond_casino
+ensure prompt_casino_vents
+ensure ovr_casino_prompt
+```
 
 Make sure your game build is **2372 or newer**:
 
@@ -87,12 +96,12 @@ sv_enforceGameBuild 2372
 {% endtab %}
 
 {% tab title="FiveM Enhanced" %}
-Enhanced servers use the Enhanced copies of the three resources (`int_casino_1_enhanced`, `casinopenthouse_1_enhanced`, `diamond_vent_enhanced`). Start them the same way:
+```cfg
+ensure prompt_diamond_casino_enhanced
+ensure prompt_casino_vents
+```
 
-<pre class="language-cfg"><code class="lang-cfg"><strong>ensure [Diamond_Casino]
-</strong></code></pre>
-
-Never start the Legacy and the Enhanced copy of the same resource together.
+Never start `prompt_diamond_casino` and `prompt_diamond_casino_enhanced` together.
 {% endtab %}
 {% endtabs %}
 {% endstep %}
@@ -131,6 +140,14 @@ A hallway on the top floor with a bar, **LX suites**, **ST suites** and **pentho
 #### 🎨 Room styles
 
 Each suite type has two styles of the same layout. The default style shows without any script; the second style can be switched per suite (see the **Room Styles** tab).
+
+#### 🕳️ Vents
+
+A duct above the casino with covers you remove to drop down into the rooms below, and large wall grilles in the garage and outside that open the way in. Every player nearby sees the same animation, and heist scripts can control every vent (see the **Vents** tab).
+
+#### 🎲 Casino games
+
+The slots, tables and lucky wheel are the GTA models, ready for casino scripts (see the **Casino Props** tab). The included `ovr_casino_prompt` by Override Studio runs the games.
 
 {% endtab %}
 
@@ -195,7 +212,7 @@ Each suite is its own interior, so switching one suite doesn't change the others
 {% endtab %}
 
 {% tab title="Casino Props" %}
-World positions of the casino game props, for minigame and target scripts. Each line is `vector4(x, y, z, heading)` of the prop itself (its base, on the floor).
+World positions of the casino game props, for minigame and target scripts. Since v1.3.0 they are all GTA models, so casino scripts that look for the GTA slot, table and wheel models find them. Each line is `vector4(x, y, z, heading)` of the prop itself (its base, on the floor).
 
 <details>
 
@@ -203,68 +220,6 @@ World positions of the casino game props, for minigame and target scripts. Each 
 
 | Model | Where | Position |
 | --- | --- | --- |
-| `fr_casino_slot_01` | Casino floor | `vector4(951.39, 51.85, 82.34, 63.0)` |
-| `fr_casino_slot_01` | Casino floor | `vector4(952.16, 56.00, 82.34, 108.0)` |
-| `fr_casino_slot_01` | Casino floor | `vector4(958.24, 72.15, 82.34, 328.0)` |
-| `fr_casino_slot_01` | Casino floor | `vector4(963.06, 44.52, 82.34, 233.0)` |
-| `fr_casino_slot_01` | Casino floor | `vector4(963.06, 71.80, 82.35, 28.0)` |
-| `fr_casino_slot_01` | Casino floor | `vector4(964.19, 72.69, 82.34, 43.0)` |
-| `fr_casino_slot_01` | Casino floor | `vector4(967.26, 47.08, 82.34, 178.0)` |
-| `fr_casino_slot_01` | VIP room 1 | `vector4(970.10, 45.25, 85.93, 328.0)` |
-| `fr_casino_slot_01` | VIP entrance | `vector4(972.04, 44.91, 81.83, 148.0)` |
-| `fr_casino_slot_01` | Casino floor | `vector4(976.31, 61.65, 82.34, 303.0)` |
-| `fr_casino_slot_01` | Casino floor | `vector4(976.78, 66.49, 82.35, 243.0)` |
-| `fr_casino_slot_01` | VIP room 2 | `vector4(979.24, 59.86, 85.93, 148.0)` |
-| `fr_casino_slot_02` | Casino floor | `vector4(951.72, 52.50, 82.34, 63.0)` |
-| `fr_casino_slot_02` | Casino floor | `vector4(951.87, 56.69, 82.34, 123.0)` |
-| `fr_casino_slot_02` | Casino floor | `vector4(958.86, 71.78, 82.34, 333.0)` |
-| `fr_casino_slot_02` | Casino floor | `vector4(962.42, 71.50, 82.35, 18.0)` |
-| `fr_casino_slot_02` | Casino floor | `vector4(963.51, 45.12, 82.34, 233.0)` |
-| `fr_casino_slot_02` | Casino floor | `vector4(964.70, 73.25, 82.34, 48.0)` |
-| `fr_casino_slot_02` | Casino floor | `vector4(967.98, 46.97, 82.34, 173.0)` |
-| `fr_casino_slot_02` | VIP room 1 | `vector4(970.75, 44.84, 85.93, 328.0)` |
-| `fr_casino_slot_02` | VIP entrance | `vector4(971.44, 45.29, 81.83, 148.0)` |
-| `fr_casino_slot_02` | Casino floor | `vector4(976.45, 65.85, 82.35, 248.0)` |
-| `fr_casino_slot_02` | Casino floor | `vector4(976.74, 61.04, 82.34, 308.0)` |
-| `fr_casino_slot_02` | VIP room 2 | `vector4(981.75, 58.29, 85.93, 148.0)` |
-| `fr_casino_slot_03` | Casino floor | `vector4(951.46, 57.30, 82.34, 128.0)` |
-| `fr_casino_slot_03` | Casino floor | `vector4(959.53, 71.51, 82.34, 343.0)` |
-| `fr_casino_slot_03` | Casino floor | `vector4(963.99, 45.66, 82.34, 223.0)` |
-| `fr_casino_slot_03` | Casino floor | `vector4(965.10, 73.80, 82.34, 53.0)` |
-| `fr_casino_slot_03` | Casino floor | `vector4(968.65, 46.79, 82.34, 163.0)` |
-| `fr_casino_slot_03` | Casino floor | `vector4(976.19, 65.18, 82.34, 253.0)` |
-| `fr_casino_slot_03` | Casino floor | `vector4(977.19, 60.48, 82.34, 313.0)` |
-| `fr_casino_slot_03` | VIP entrance | `vector4(979.79, 58.66, 81.83, 328.0)` |
-| `fr_casino_slot_04` | Casino floor | `vector4(950.99, 57.86, 82.34, 133.0)` |
-| `fr_casino_slot_04` | Casino floor | `vector4(952.01, 53.17, 82.34, 73.0)` |
-| `fr_casino_slot_04` | Casino floor | `vector4(960.23, 71.35, 82.35, 348.0)` |
-| `fr_casino_slot_04` | Casino floor | `vector4(964.55, 46.13, 82.34, 218.0)` |
-| `fr_casino_slot_04` | Casino floor | `vector4(969.31, 46.53, 82.34, 153.0)` |
-| `fr_casino_slot_04` | VIP room 1 | `vector4(972.02, 44.05, 85.93, 328.0)` |
-| `fr_casino_slot_04` | Casino floor | `vector4(976.00, 64.47, 82.34, 258.0)` |
-| `fr_casino_slot_04` | Casino floor | `vector4(977.73, 60.01, 82.34, 323.0)` |
-| `fr_casino_slot_04` | VIP entrance | `vector4(980.39, 58.28, 81.83, 328.0)` |
-| `fr_casino_slot_04` | VIP room 2 | `vector4(980.49, 59.08, 85.93, 148.0)` |
-| `fr_casino_slot_05` | Casino floor | `vector4(952.20, 53.86, 82.34, 78.0)` |
-| `fr_casino_slot_05` | Casino floor | `vector4(960.98, 71.23, 82.35, 353.0)` |
-| `fr_casino_slot_05` | Casino floor | `vector4(965.12, 46.54, 82.34, 208.0)` |
-| `fr_casino_slot_05` | Casino floor | `vector4(969.97, 46.22, 82.34, 148.0)` |
-| `fr_casino_slot_05` | VIP room 1 | `vector4(972.65, 43.65, 85.93, 328.0)` |
-| `fr_casino_slot_05` | VIP entrance | `vector4(972.68, 44.51, 81.83, 148.0)` |
-| `fr_casino_slot_05` | Casino floor | `vector4(975.90, 63.77, 82.34, 268.0)` |
-| `fr_casino_slot_05` | Casino floor | `vector4(978.32, 59.59, 82.34, 328.0)` |
-| `fr_casino_slot_05` | VIP room 2 | `vector4(979.86, 59.48, 85.93, 148.0)` |
-| `fr_casino_slot_05` | VIP entrance | `vector4(981.03, 57.89, 81.83, 328.0)` |
-| `fr_casino_slot_06` | Casino floor | `vector4(952.29, 54.57, 82.34, 88.0)` |
-| `fr_casino_slot_06` | Casino floor | `vector4(961.71, 71.28, 82.35, 8.0)` |
-| `fr_casino_slot_06` | Casino floor | `vector4(965.79, 46.83, 82.34, 203.0)` |
-| `fr_casino_slot_06` | VIP room 1 | `vector4(971.39, 44.44, 85.93, 328.0)` |
-| `fr_casino_slot_06` | Casino floor | `vector4(975.88, 63.03, 82.34, 273.0)` |
-| `fr_casino_slot_06` | VIP room 2 | `vector4(981.12, 58.69, 85.93, 148.0)` |
-| `fr_casino_slot_07` | Casino floor | `vector4(952.27, 55.28, 82.34, 93.0)` |
-| `fr_casino_slot_07` | Casino floor | `vector4(963.64, 72.21, 82.34, 38.0)` |
-| `fr_casino_slot_07` | Casino floor | `vector4(966.49, 47.09, 82.34, 193.0)` |
-| `fr_casino_slot_07` | Casino floor | `vector4(976.03, 62.32, 82.34, 288.0)` |
 | `ch_prop_casino_slot_02a` | Penthouse-floor bar | `vector4(939.66, 8.86, 115.19, 328.0)` |
 | `ch_prop_casino_slot_02a` | Penthouse-floor bar | `vector4(940.74, 8.19, 115.19, 328.0)` |
 | `ch_prop_casino_slot_03a` | Penthouse-floor bar | `vector4(940.59, 3.35, 115.19, 238.0)` |
@@ -275,8 +230,70 @@ World positions of the casino game props, for minigame and target scripts. Each 
 | `ch_prop_casino_slot_07a` | Penthouse-floor bar | `vector4(937.54, 2.00, 115.19, 142.8)` |
 | `ch_prop_casino_slot_07a` | Penthouse-floor bar | `vector4(940.00, 10.41, 115.19, 238.0)` |
 | `ch_prop_casino_slot_07a` | Penthouse-floor bar | `vector4(948.66, 4.94, 115.19, 58.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(951.39, 51.85, 82.34, 63.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(952.16, 56.00, 82.34, 108.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(958.24, 72.15, 82.34, 328.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(963.06, 44.52, 82.34, 233.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(963.06, 71.80, 82.35, 28.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(964.19, 72.69, 82.34, 43.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(967.26, 47.08, 82.34, 178.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(970.10, 45.25, 85.93, 328.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(972.04, 44.91, 81.83, 148.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(976.31, 61.65, 82.34, 303.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(976.78, 66.49, 82.35, 243.0)` |
+| `vw_prop_casino_slot_02a` | Casino floor | `vector4(979.24, 59.86, 85.93, 148.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(951.72, 52.50, 82.34, 63.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(951.87, 56.69, 82.34, 123.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(958.86, 71.78, 82.34, 333.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(962.42, 71.50, 82.35, 18.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(963.51, 45.12, 82.34, 233.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(964.70, 73.25, 82.34, 48.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(967.98, 46.97, 82.34, 173.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(970.75, 44.84, 85.93, 328.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(971.44, 45.29, 81.83, 148.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(976.45, 65.85, 82.35, 248.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(976.74, 61.04, 82.34, 308.0)` |
+| `vw_prop_casino_slot_03a` | Casino floor | `vector4(981.75, 58.29, 85.93, 148.0)` |
+| `vw_prop_casino_slot_04a` | Casino floor | `vector4(951.46, 57.30, 82.34, 128.0)` |
+| `vw_prop_casino_slot_04a` | Casino floor | `vector4(959.53, 71.51, 82.34, 343.0)` |
+| `vw_prop_casino_slot_04a` | Casino floor | `vector4(963.99, 45.66, 82.34, 223.0)` |
+| `vw_prop_casino_slot_04a` | Casino floor | `vector4(965.10, 73.80, 82.34, 53.0)` |
+| `vw_prop_casino_slot_04a` | Casino floor | `vector4(968.65, 46.79, 82.34, 163.0)` |
+| `vw_prop_casino_slot_04a` | Casino floor | `vector4(976.19, 65.18, 82.34, 253.0)` |
+| `vw_prop_casino_slot_04a` | Casino floor | `vector4(977.19, 60.48, 82.34, 313.0)` |
+| `vw_prop_casino_slot_04a` | Casino floor | `vector4(979.79, 58.66, 81.83, 328.0)` |
+| `vw_prop_casino_slot_05a` | Casino floor | `vector4(950.99, 57.86, 82.34, 133.0)` |
+| `vw_prop_casino_slot_05a` | Casino floor | `vector4(952.01, 53.17, 82.34, 73.0)` |
+| `vw_prop_casino_slot_05a` | Casino floor | `vector4(960.23, 71.35, 82.35, 348.0)` |
+| `vw_prop_casino_slot_05a` | Casino floor | `vector4(964.55, 46.13, 82.34, 218.0)` |
+| `vw_prop_casino_slot_05a` | Casino floor | `vector4(969.31, 46.53, 82.34, 153.0)` |
+| `vw_prop_casino_slot_05a` | Casino floor | `vector4(972.02, 44.05, 85.93, 328.0)` |
+| `vw_prop_casino_slot_05a` | Casino floor | `vector4(976.00, 64.47, 82.34, 258.0)` |
+| `vw_prop_casino_slot_05a` | Casino floor | `vector4(977.73, 60.01, 82.34, 323.0)` |
+| `vw_prop_casino_slot_05a` | Casino floor | `vector4(980.39, 58.28, 81.83, 328.0)` |
+| `vw_prop_casino_slot_05a` | Casino floor | `vector4(980.49, 59.08, 85.93, 148.0)` |
 | `vw_prop_casino_slot_06a` | Penthouse-floor bar | `vector4(941.60, 7.10, 115.19, 288.0)` |
 | `vw_prop_casino_slot_06a` | Penthouse-floor bar | `vector4(941.74, 5.68, 115.19, 263.0)` |
+| `vw_prop_casino_slot_06a` | Casino floor | `vector4(952.20, 53.86, 82.34, 78.0)` |
+| `vw_prop_casino_slot_06a` | Casino floor | `vector4(960.98, 71.23, 82.35, 353.0)` |
+| `vw_prop_casino_slot_06a` | Casino floor | `vector4(965.12, 46.54, 82.34, 208.0)` |
+| `vw_prop_casino_slot_06a` | Casino floor | `vector4(969.97, 46.22, 82.34, 148.0)` |
+| `vw_prop_casino_slot_06a` | Casino floor | `vector4(972.65, 43.65, 85.93, 328.0)` |
+| `vw_prop_casino_slot_06a` | Casino floor | `vector4(972.68, 44.51, 81.83, 148.0)` |
+| `vw_prop_casino_slot_06a` | Casino floor | `vector4(975.90, 63.77, 82.34, 268.0)` |
+| `vw_prop_casino_slot_06a` | Casino floor | `vector4(978.32, 59.59, 82.34, 328.0)` |
+| `vw_prop_casino_slot_06a` | Casino floor | `vector4(979.86, 59.48, 85.93, 148.0)` |
+| `vw_prop_casino_slot_06a` | Casino floor | `vector4(981.03, 57.89, 81.83, 328.0)` |
+| `vw_prop_casino_slot_07a` | Casino floor | `vector4(952.29, 54.57, 82.34, 88.0)` |
+| `vw_prop_casino_slot_07a` | Casino floor | `vector4(961.71, 71.28, 82.35, 8.0)` |
+| `vw_prop_casino_slot_07a` | Casino floor | `vector4(965.79, 46.83, 82.34, 203.0)` |
+| `vw_prop_casino_slot_07a` | Casino floor | `vector4(971.39, 44.44, 85.93, 328.0)` |
+| `vw_prop_casino_slot_07a` | Casino floor | `vector4(975.88, 63.03, 82.34, 273.0)` |
+| `vw_prop_casino_slot_07a` | Casino floor | `vector4(981.12, 58.69, 85.93, 148.0)` |
+| `vw_prop_casino_slot_08a` | Casino floor | `vector4(952.27, 55.28, 82.34, 93.0)` |
+| `vw_prop_casino_slot_08a` | Casino floor | `vector4(963.64, 72.21, 82.34, 38.0)` |
+| `vw_prop_casino_slot_08a` | Casino floor | `vector4(966.49, 47.09, 82.34, 193.0)` |
+| `vw_prop_casino_slot_08a` | Casino floor | `vector4(976.03, 62.32, 82.34, 288.0)` |
 
 </details>
 
@@ -286,22 +303,22 @@ World positions of the casino game props, for minigame and target scripts. Each 
 
 | Model | Where | Position |
 | --- | --- | --- |
-| `fr_casino_blackjack` | Casino floor | `vector4(968.08, 71.35, 82.34, 353.0)` |
-| `fr_casino_blackjack` | Casino floor | `vector4(969.63, 50.07, 82.34, 223.0)` |
-| `fr_casino_blackjack` | Casino floor | `vector4(972.71, 53.67, 82.33, 238.0)` |
-| `fr_casino_blackjack` | Casino floor | `vector4(973.30, 68.14, 82.34, 308.0)` |
-| `fr_casino_blackjack` | Casino floor | `vector4(974.72, 58.10, 82.34, 253.0)` |
-| `fr_casino_blackjack_elit` | Casino floor | `vector4(957.96, 56.25, 82.34, 278.0)` |
-| `fr_casino_blackjack_elit` | Casino floor | `vector4(960.17, 58.54, 82.34, 173.0)` |
-| `fr_casino_blackjack_elit` | Casino floor | `vector4(960.27, 53.09, 82.34, 328.0)` |
-| `fr_casino_blackjack_elit` | Casino floor | `vector4(963.91, 52.20, 82.34, 18.0)` |
-| `fr_casino_blackjack_elit` | Casino floor | `vector4(965.28, 55.31, 82.34, 123.0)` |
-| `fr_casino_blackjack_elit` | VIP room 1 | `vector4(966.61, 44.42, 85.93, 13.0)` |
-| `fr_casino_blackjack_elit` | VIP room 1 | `vector4(969.25, 35.55, 85.93, 238.0)` |
-| `fr_casino_blackjack_elit` | VIP room 2 | `vector4(978.61, 63.25, 85.93, 98.0)` |
-| `fr_casino_blackjack_elit` | VIP room 2 | `vector4(987.57, 64.86, 85.93, 238.0)` |
 | `ch_prop_casino_blackjack_01b` | Penthouse-floor bar | `vector4(943.75, -0.44, 115.19, 169.0)` |
 | `ch_prop_casino_blackjack_01b` | Penthouse-floor bar | `vector4(947.54, 0.30, 115.19, 215.7)` |
+| `vw_prop_casino_blckjack_01` | Casino floor | `vector4(968.08, 71.35, 82.34, 353.0)` |
+| `vw_prop_casino_blckjack_01` | Casino floor | `vector4(969.63, 50.07, 82.34, 223.0)` |
+| `vw_prop_casino_blckjack_01` | Casino floor | `vector4(972.71, 53.67, 82.33, 238.0)` |
+| `vw_prop_casino_blckjack_01` | Casino floor | `vector4(973.30, 68.14, 82.34, 308.0)` |
+| `vw_prop_casino_blckjack_01` | Casino floor | `vector4(974.72, 58.10, 82.34, 253.0)` |
+| `vw_prop_casino_blckjack_01b` | Casino floor | `vector4(957.96, 56.25, 82.34, 278.0)` |
+| `vw_prop_casino_blckjack_01b` | Casino floor | `vector4(960.17, 58.54, 82.34, 173.0)` |
+| `vw_prop_casino_blckjack_01b` | Casino floor | `vector4(960.27, 53.09, 82.34, 328.0)` |
+| `vw_prop_casino_blckjack_01b` | Casino floor | `vector4(963.91, 52.20, 82.34, 18.0)` |
+| `vw_prop_casino_blckjack_01b` | Casino floor | `vector4(965.28, 55.31, 82.34, 123.0)` |
+| `vw_prop_casino_blckjack_01b` | Casino floor | `vector4(966.61, 44.42, 85.93, 13.0)` |
+| `vw_prop_casino_blckjack_01b` | Casino floor | `vector4(969.25, 35.55, 85.93, 238.0)` |
+| `vw_prop_casino_blckjack_01b` | Casino floor | `vector4(978.61, 63.25, 85.93, 98.0)` |
+| `vw_prop_casino_blckjack_01b` | Casino floor | `vector4(987.57, 64.86, 85.93, 238.0)` |
 
 </details>
 
@@ -311,21 +328,21 @@ World positions of the casino game props, for minigame and target scripts. Each 
 
 | Model | Where | Position |
 | --- | --- | --- |
-| `fr_casino_roulette` | Casino floor | `vector4(953.29, 60.46, 82.34, 73.0)` |
-| `fr_casino_roulette` | Casino floor | `vector4(957.81, 67.91, 82.34, 43.0)` |
-| `fr_casino_roulette` | VIP entrance | `vector4(975.33, 48.72, 81.83, 328.0)` |
-| `fr_casino_roulette` | VIP entrance | `vector4(975.87, 44.65, 81.83, 93.0)` |
-| `fr_casino_roulette` | VIP entrance | `vector4(978.56, 53.87, 81.83, 328.0)` |
-| `fr_casino_roulette` | VIP entrance | `vector4(982.48, 54.64, 81.83, 203.0)` |
-| `fr_casino_roulette_elit` | Casino floor | `vector4(960.00, 61.67, 82.34, 148.0)` |
-| `fr_casino_roulette_elit` | Casino floor | `vector4(963.10, 62.88, 82.34, 298.0)` |
-| `fr_casino_roulette_elit` | Casino floor | `vector4(964.33, 66.25, 82.34, 198.0)` |
-| `fr_casino_roulette_elit` | VIP room 1 | `vector4(967.47, 39.82, 85.94, 238.0)` |
-| `fr_casino_roulette_elit` | Casino floor | `vector4(967.91, 59.58, 82.34, 358.0)` |
-| `fr_casino_roulette_elit` | Casino floor | `vector4(968.05, 65.14, 82.34, 148.0)` |
-| `fr_casino_roulette_elit` | Casino floor | `vector4(970.38, 62.14, 82.34, 98.0)` |
-| `fr_casino_roulette_elit` | VIP room 2 | `vector4(983.72, 65.79, 85.93, 238.0)` |
 | `ch_prop_casino_roulette_01b` | Penthouse-floor bar | `vector4(944.34, 3.91, 115.19, 22.7)` |
+| `vw_prop_casino_roulette_01` | Casino floor | `vector4(953.29, 60.46, 82.34, 73.0)` |
+| `vw_prop_casino_roulette_01` | Casino floor | `vector4(957.81, 67.91, 82.34, 43.0)` |
+| `vw_prop_casino_roulette_01` | Casino floor | `vector4(975.33, 48.72, 81.83, 328.0)` |
+| `vw_prop_casino_roulette_01` | Casino floor | `vector4(975.87, 44.65, 81.83, 93.0)` |
+| `vw_prop_casino_roulette_01` | Casino floor | `vector4(978.56, 53.87, 81.83, 328.0)` |
+| `vw_prop_casino_roulette_01` | Casino floor | `vector4(982.48, 54.64, 81.83, 203.0)` |
+| `vw_prop_casino_roulette_01b` | Casino floor | `vector4(960.00, 61.67, 82.34, 148.0)` |
+| `vw_prop_casino_roulette_01b` | Casino floor | `vector4(963.10, 62.88, 82.34, 298.0)` |
+| `vw_prop_casino_roulette_01b` | Casino floor | `vector4(964.33, 66.25, 82.34, 198.0)` |
+| `vw_prop_casino_roulette_01b` | Casino floor | `vector4(967.47, 39.82, 85.94, 238.0)` |
+| `vw_prop_casino_roulette_01b` | Casino floor | `vector4(967.91, 59.58, 82.34, 358.0)` |
+| `vw_prop_casino_roulette_01b` | Casino floor | `vector4(968.05, 65.14, 82.34, 148.0)` |
+| `vw_prop_casino_roulette_01b` | Casino floor | `vector4(970.38, 62.14, 82.34, 98.0)` |
+| `vw_prop_casino_roulette_01b` | Casino floor | `vector4(983.72, 65.79, 85.93, 238.0)` |
 
 </details>
 
@@ -335,7 +352,11 @@ World positions of the casino game props, for minigame and target scripts. Each 
 
 | Model | Where | Position |
 | --- | --- | --- |
-| `prop_casino_lucky_wheel_01a` | Casino floor | `vector4(964.09, 59.16, 82.72, 58.0)` |
+| `vw_prop_vw_luckywheel_01a` | Casino floor | `vector4(964.09, 59.16, 82.72, 58.0)` |
+
+{% hint style="info" %}
+The map places the wheel's base, as GTA's own casino does. The wheel itself (`vw_prop_vw_luckywheel_02a`) is spawned by the lucky wheel script: the included `ovr_casino_prompt` does this. Without such a script only the base stands.
+{% endhint %}
 
 </details>
 
@@ -345,18 +366,244 @@ World positions of the casino game props, for minigame and target scripts. Each 
 
 | Model | Where | Position |
 | --- | --- | --- |
-| `ch_prop_chip_tray_01a` | Cashier | `vector4(945.10, 67.21, 83.20, 73.0)` |
-| `ch_prop_chip_tray_01a` | Cashier | `vector4(946.52, 69.73, 83.20, 58.0)` |
-| `ch_prop_chip_tray_01a` | Cashier | `vector4(948.49, 72.70, 83.20, 58.0)` |
-| `ch_prop_chip_tray_01a` | Cashier | `vector4(948.59, 72.59, 82.52, 43.0)` |
-| `ch_prop_chip_tray_01a` | Cashier | `vector4(949.16, 65.78, 83.13, 73.0)` |
-| `ch_prop_chip_tray_01a` | Cashier | `vector4(950.59, 67.54, 83.13, 53.0)` |
-| `ch_prop_chip_tray_01a` | Cashier | `vector4(951.58, 69.45, 83.13, 78.0)` |
-| `ch_prop_chip_tray_01b` | Cashier | `vector4(944.90, 66.87, 83.20, 43.0)` |
-| `ch_prop_chip_tray_01b` | Cashier | `vector4(946.74, 70.16, 83.20, 58.0)` |
-| `ch_prop_chip_tray_01b` | Cashier | `vector4(948.35, 72.36, 83.20, 58.0)` |
-| `ch_prop_chip_tray_01b` | Cashier | `vector4(948.98, 65.40, 83.13, 43.0)` |
-| `ch_prop_chip_tray_01b` | Cashier | `vector4(952.09, 70.98, 83.13, 73.0)` |
+| `ch_prop_chip_tray_01a` | Casino floor | `vector4(945.10, 67.21, 83.20, 73.0)` |
+| `ch_prop_chip_tray_01a` | Casino floor | `vector4(946.52, 69.73, 83.20, 58.0)` |
+| `ch_prop_chip_tray_01a` | Casino floor | `vector4(948.49, 72.70, 83.20, 58.0)` |
+| `ch_prop_chip_tray_01a` | Casino floor | `vector4(948.59, 72.59, 82.52, 43.0)` |
+| `ch_prop_chip_tray_01a` | Casino floor | `vector4(949.16, 65.78, 83.13, 73.0)` |
+| `ch_prop_chip_tray_01a` | Casino floor | `vector4(950.59, 67.54, 83.13, 53.0)` |
+| `ch_prop_chip_tray_01a` | Casino floor | `vector4(951.58, 69.45, 83.13, 78.0)` |
+| `ch_prop_chip_tray_01b` | Casino floor | `vector4(944.90, 66.87, 83.20, 43.0)` |
+| `ch_prop_chip_tray_01b` | Casino floor | `vector4(946.74, 70.16, 83.20, 58.0)` |
+| `ch_prop_chip_tray_01b` | Casino floor | `vector4(948.35, 72.36, 83.20, 58.0)` |
+| `ch_prop_chip_tray_01b` | Casino floor | `vector4(948.98, 65.40, 83.13, 43.0)` |
+| `ch_prop_chip_tray_01b` | Casino floor | `vector4(952.09, 70.98, 83.13, 73.0)` |
+
+</details>
+{% endtab %}
+
+{% tab title="Vents" %}
+`prompt_casino_vents` animates the vents of the casino ducts. The player and the cover move together, and every player within 60 m sees the same animation. The server owns every vent's state, so all players see the same open or closed vent, players who join later included.
+
+| Vent (`id`) | What | Actions | Position |
+| --- | --- | --- | --- |
+| `vault` | Duct floor cover | `remove`, `drop` | `947.749, 56.253, 85.965` |
+| `ceil_n` | Duct floor cover | `remove`, `drop` | `945.433, 62.366, 85.965` |
+| `ceil_far_n` | Duct floor cover | `remove`, `drop` | `949.165, 68.339, 85.965` |
+| `garage` | Wall grille, garage | `remove`, `putback` | `949.514, 51.880, 71.659` |
+| `outside` | Wall grille, outside | `remove`, `putback` | `982.538, 26.626, 81.500` |
+
+| Action | What happens |
+| --- | --- |
+| `remove` | Floor cover: lifted out and laid beside the hole. Wall grille: pulled out, carried aside and leaned on the wall. The vent is open. |
+| `drop` | Open floor vent: the player drops through into the room below. The vent stays open. |
+| `putback` | Open wall grille: picked up from the wall and pushed back into its frame. The vent is closed. |
+
+An open vent closes by itself after `Config.ResetMinutes` (30 by default; `0` = never). The view inside the ducts is first person.
+
+<details>
+
+<summary>Config</summary>
+
+All in `config.lua`:
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `Config.Target` | `'auto'` | `'auto'`, `'ox_target'`, `'qb-target'`, `'custom'`, or `'none'` (no built-in options: drive the vents with the exports) |
+| `Config.Notify` | `'ox_lib'` | `'ox_lib'`, `'qb'`, `'esx'`, `'auto'`, `'custom'` |
+| `Config.Framework` | `'auto'` | for the job and item rules: `'auto'`, `'qbox'`, `'qbcore'`, `'esx'`, `'standalone'`, `'custom'` |
+| `Config.Language` | `'en'` | a file in `localization/`, or `'auto'` (follows `setr ox:locale`) |
+| `Config.ResetMinutes` | `30` | minutes an open vent stays open; `0` = never |
+| `Config.MaxDistance` | `4.0` | how far from the vent a player may be to start or finish an action (checked by the server) |
+| `Config.ViewDistance` | `60.0` | players in this range see the animation |
+| `Config.Debug` | `false` | console lines, `/ventreset` for players, `/ventinfo` |
+
+Each action can require a job, items or an ACE permission. Every rule that is set must pass; `access = {}` lets everyone use it:
+
+{% code title="config.lua" %}
+```lua
+remove = {
+    label = 'action_remove', icon = 'fa-solid fa-screwdriver-wrench', distance = 2.0,
+    access = {
+        jobs  = { 'police' },          -- or { police = 2 }: job with a minimum grade
+        items = { 'screwdriver' },     -- or { lockpick = 2 }: the player holds all of them (not taken)
+        ace   = 'casinovents.use',     -- ACE permission
+    },
+},
+```
+{% endcode %}
+
+Vents are listed in `Config.Vents`. Each one has an `id`, a `type` (`'floor'`, `'wall_hi'`, `'wall_lo'`), its `coords` and `yaw`, and the `actions` players may start there.
+
+</details>
+
+<details>
+
+<summary>Server exports</summary>
+
+```lua
+local vents = exports.prompt_casino_vents
+```
+
+| Export | Returns | What it does |
+| --- | --- | --- |
+| `RemoveVent(id)` | `ok, reason` | opens the vent at once, no animation |
+| `RemoveVent(id, src)` | `ok, reason` | player `src` plays the remove animation. Skips the access rules, `canUse` hooks and the lock; the state, busy and distance checks still apply. The result comes as `actionFinished`. |
+| `RestoreVent(id)` | `ok, reason` | closes the vent (refused while someone is in an action) |
+| `ResetAll()` | `count` | closes every vent; returns how many were open |
+| `IsVentOpen(id)` | `boolean` | the vent is open |
+| `GetVentState(id)` | `table` or `nil` | `{ removed, locked, busy, action, removedAt, resetAt }` |
+| `GetVents()` | `table` | `{ { id, label, type, coords, actions, state }, ... }` |
+| `SetVentLocked(id, locked)` | `ok, reason` | `true` hides the options and refuses actions by players |
+
+{% code title="server.lua" %}
+```lua
+-- heist stage 2: open the vault vent for the crew
+vents:RemoveVent('vault')
+
+-- or the crew leader opens it, after your own minigame
+vents:RemoveVent('vault', leaderSource)
+
+-- heist over
+vents:ResetAll()
+```
+{% endcode %}
+
+</details>
+
+<details>
+
+<summary>Client exports</summary>
+
+| Export | Returns | What it does |
+| --- | --- | --- |
+| `StartAction(id, action)` | `ok, reason` | runs the action as the local player, the same way the target option does (hooks, server checks, animation). Waits until it ends: call it from a thread. |
+| `IsBusy()` | `boolean` | the local player is in an action |
+| `GetNearestVent(maxDist)` | `id, distance` or `nil` | nearest vent within `maxDist` metres |
+
+{% code title="client.lua" %}
+```lua
+-- your own UI instead of the target
+CreateThread(function()
+    local id = exports.prompt_casino_vents:GetNearestVent(2.0)
+    if id and lib.skillCheck({ 'easy', 'medium' }) then
+        local ok, reason = exports.prompt_casino_vents:StartAction(id, 'remove')
+    end
+end)
+```
+{% endcode %}
+
+**Reasons:** `invalid`, `busy`, `self_busy`, `locked`, `open` (already open), `closed` (not open yet), `far`, `no_access`, `need_item`, `blocked` (a `canUse` hook said no), `cancelled` (`beforeStart` said no), `interrupted` (the animation was cut, e.g. the player died), `error`.
+
+</details>
+
+<details>
+
+<summary>Events</summary>
+
+The same three events fire on the server and on every client. Listen with `AddEventHandler`. On the server they are local events: never `RegisterNetEvent` them, or a client could fake them.
+
+| Event | Arguments |
+| --- | --- |
+| `prompt_casino_vents:actionStarted` | `id, action, src` |
+| `prompt_casino_vents:actionFinished` | `id, action, src, completed` |
+| `prompt_casino_vents:stateChanged` | `id, state` |
+
+{% code title="server.lua" %}
+```lua
+AddEventHandler('prompt_casino_vents:actionFinished', function(id, action, src, completed)
+    if id == 'vault' and action == 'drop' and completed then
+        TriggerEvent('my_heist:playerInVault', src)
+    end
+end)
+```
+{% endcode %}
+
+</details>
+
+<details>
+
+<summary>Hooks</summary>
+
+On the first start the resource creates `hooks/hooks_server.lua` and `hooks/hooks_client.lua` from the `.example.lua` files next to them. Edit those two: updates never overwrite them. A hook can be set for every vent (`["global"]`) or for one vent (`entries`). Only an explicit `return false` blocks; a hook that errors is printed and never blocks an action.
+
+| Side | Hook | When | Return |
+| --- | --- | --- | --- |
+| Server | `canUse(ctx)` | a player asks to start, after the access rules | `false[, message]` refuses |
+| Server | `onStart(ctx)` | the server accepted the action | - |
+| Server | `onEnd(ctx)` | the action ended (`ctx.completed`, `ctx.reason`) | - |
+| Server | `resetMinutes(ctx)` | a vent opens | minutes until it closes, `0` = never |
+| Client | `canUse(ctx)` | while the player aims at the vent | `false` hides the option (keep it cheap) |
+| Client | `beforeStart(ctx)` | once, before the server is asked | may wait (minigame); `false[, message]` cancels |
+| Client | `onStart(ctx)` / `onEnd(ctx)` | the action starts / ends | - |
+
+{% code title="hooks/hooks_server.lua" %}
+```lua
+return {
+    ["global"] = {
+        canUse = function(ctx)
+            if not exports.my_heist:IsStage('casino_vents') then return false, 'Not now' end
+        end,
+        onStart = function(ctx)
+            if ctx.action == 'remove' then
+                TriggerEvent('my_dispatch:alert', { message = 'Noise in the casino vents', coords = ctx.vent.coords })
+            end
+        end,
+    },
+    entries = {
+        ['vault'] = { resetMinutes = function(ctx) return 0 end },   -- your heist script closes it
+    },
+}
+```
+{% endcode %}
+
+{% code title="hooks/hooks_client.lua" %}
+```lua
+return {
+    ["global"] = {
+        beforeStart = function(ctx)
+            if ctx.action == 'remove' then return lib.skillCheck({ 'easy', 'medium', 'medium' }) end
+        end,
+    },
+}
+```
+{% endcode %}
+
+{% hint style="warning" %}
+The client hook file is sent to every player. Keep secrets and rewards in the server hooks.
+{% endhint %}
+
+</details>
+
+<details>
+
+<summary>What the server checks</summary>
+
+Nothing a client sends is trusted.
+
+* **To start:** the vent and action exist, the vent is not locked or in use, the player is not in another action, the vent is open or closed as the action needs, the player is within `Config.MaxDistance`, and the access rules and `canUse` hooks pass.
+* **To finish:** only the player doing the action can finish it, the animation must have run its full length, and the player must still be at the vent. Otherwise the action does not count and the vent keeps its state.
+* **Stuck actions:** a vent is freed at once when its player disconnects, and 45 to 75 seconds after the animation should have ended when the player never reports back.
+
+</details>
+
+<details>
+
+<summary>Files you can edit</summary>
+
+| File | What it is |
+| --- | --- |
+| `config.lua` | settings, actions, vents |
+| `hooks/hooks_server.lua` | allow or refuse per player, code before and after each action, reset time |
+| `hooks/hooks_client.lua` | hide options, minigames before an action |
+| `bridge/target.lua` | ox\_target, qb-target or your own target |
+| `bridge/notify.lua` | ox\_lib, qb, esx or your own notifications |
+| `bridge/framework.lua` | job and item checks for any framework |
+| `localization/*.lua` | texts (copy `en.lua` to add a language) |
+
+The other Lua files are escrowed. Restart the resource after editing a hook file.
+
+**Commands:** `/ventreset [id]` closes one vent (or all); it always works in the server console, and in game only with `Config.Debug`. `/ventinfo` (client, `Config.Debug`) prints the vents' state.
 
 </details>
 {% endtab %}
@@ -364,13 +611,13 @@ World positions of the casino game props, for minigame and target scripts. Each 
 {% tab title="Compatibility" %}
 Diamond Casino & Penthouse edits these **base-game files** of the Diamond Casino block:
 
-**`int_casino_1`**
+**`prompt_diamond_casino` (`stream/int_casino_1`)**
 
 * Collision (`.ybn`): `hei_ch3_12_0.ybn`, `hei_ch3_12_1.ybn`, `hei_ch3_12_11.ybn`, `hei_ch3_12_12.ybn`, `hei_ch3_12_13.ybn`, `hei_ch3_12_14.ybn`, `hei_ch3_12_19.ybn`, `hei_ch3_12_2.ybn`, `hei_ch3_12_3.ybn`, `hei_ch3_12_4.ybn`, `hei_ch3_12_5.ybn`, `hei_ch3_12_6.ybn`, `hei_ch3_12_7.ybn`, `hei_ch3_12_8.ybn`, `hei_ch3_12_9.ybn`, `hei_dlc_casino_door_1.ybn`, `hei_dlc_casino_door_broken_1.ybn`, `hei_vw_dlc_casino_door_replay_1.ybn`, `vw_ch3_additions_2.ybn`
 * Map placement (`.ymap`): `hei_ch3_occl_00.ymap`, `hei_ch3_occl_01.ymap`, `hei_ch3_occl_03.ymap`, `hei_dlc_casino_door.ymap`, `hei_dlc_casino_door_broken.ymap`, `hei_vw_dlc_casino_door_replay.ymap`, `vw_ch3_additions_strm_0.ymap`, `vw_dlc_casino_door.ymap`, `vw_dlc_casino_door_lod.ymap`
 * Models (`.ydr`): `h4_yacht_casino_bottom_dirt_a.ydr`, `hei_ch3_12_casinonew.ydr`, `hei_ch3_12_casinonew_bottom.ydr`, `hei_ch3_12_ground1.ydr`, `hei_ch3_12_ground_glue_a.ydr`, `vw_door_lod.ydr`, `vw_door_slod.ydr`, `vw_fake_int_shell_01.ydr`
 
-**`casinopenthouse_1`**
+**`prompt_diamond_casino` (`stream/casinopenthouse_1`)**
 
 * Map placement (`.ymap`): `hei_dlc_windows_casino.ymap`, `vw_casino_penthouse.ymap`
 * Models (`.ydr`): `hei_ch3_12_casino_decals.ydr`, `hei_ch3_12_casino_terrace_em.ydr`, `hei_ch3_12_casinonew_penthouse.ydr`
@@ -480,12 +727,13 @@ INSERT INTO `ox_doorlock` (`id`, `name`, `data`) VALUES
 {% endtab %}
 
 {% tab title="For Developers" %}
-There are no scripts, exports or commands: the map is data only.
+The map itself is data only: no scripts, exports or commands. The vent exports, events and hooks are in the **Vents** tab.
 
 * **Entity sets** (room styles): `entity_set_5` / `entity_set_6` (LX suites), `entity_set_1` / `entity_set_2` (ST suites), `entity_set_3` / `entity_set_4` (penthouses). The first of each pair is the default, set by the map.
 * **Finding a suite's interior:** `GetInteriorAtCoordsWithType` with the suite's position and interior type from the **Room Styles** snippet (`cas_lx_shell_col`, `cas_st_room_shell_col`, `cas_ph_shell_col`).
-* **Casino game props** (slots, tables, lucky wheel) with their positions: **Casino Props** tab.
-* **Entrance door model:** `prompt_cas_roomdoor` (ytyp `prompt_cas_doors.ytyp` in `casinopenthouse_1`).
+* **Casino game props** (slots, tables, lucky wheel base, all GTA models) with their positions: **Casino Props** tab.
+* **Vent models:** `prompt_casino_vaultvent` (duct floor cover) and `prompt_casino_vaultvent_large` (wall grille) are placed by the map. Their moving copies (`_anim`) and the clip dictionary `prompt@casino_vent` are in `prompt_casino_vents`.
+* **Entrance door model:** `prompt_cas_roomdoor` (ytyp `prompt_cas_doors.ytyp` in `prompt_diamond_casino`).
 {% endtab %}
 
 {% tab title="Troubleshooting & Support" %}
@@ -493,7 +741,7 @@ There are no scripts, exports or commands: the map is data only.
 
 <summary>The interiors don't load, or props are missing</summary>
 
-Check `sv_enforceGameBuild` in your `server.cfg`: the map needs **2372 or newer**. Make sure `[Diamond_Casino]` is started (`ensure [Diamond_Casino]`) and do a full server restart.
+Check `sv_enforceGameBuild` in your `server.cfg`: the map needs **2372 or newer**. Make sure the map is started (`ensure prompt_diamond_casino`, or `prompt_diamond_casino_enhanced` on Enhanced), that the old `casinopenthouse_1`, `int_casino_1` and `diamond_vent` folders are gone, and do a full server restart.
 
 </details>
 
@@ -501,7 +749,7 @@ Check `sv_enforceGameBuild` in your `server.cfg`: the map needs **2372 or newer*
 
 <summary>A wall or collision blocks a suite doorway after updating</summary>
 
-An old file is still there. Replace the whole `[Diamond_Casino]` folder, or delete `casinopenthouse_1/stream/interiors/basev/hei_ch3_12_8.ybn` from an old install.
+An old resource is still there. Delete the old `casinopenthouse_1`, `int_casino_1` and `diamond_vent` folders: everything is inside `prompt_diamond_casino` now.
 
 </details>
 
@@ -510,6 +758,30 @@ An old file is still there. Replace the whole `[Diamond_Casino]` folder, or dele
 <summary>Casino entrance, collision or top floor look wrong</summary>
 
 Another resource ships one of the base-game files listed in the **Compatibility** tab. Use one casino map, or merge the files.
+
+</details>
+
+<details>
+
+<summary>No vent option when I look at a vent</summary>
+
+Start `prompt_casino_vents` after ox\_lib and your target resource, and check `Config.Target`. The option is also hidden while the vent is locked (`SetVentLocked`), while another player uses it, when the vent is not in the state the action needs (open or closed), or when a `canUse` hook says no. The access rules in `Config.Actions` are checked when you pick the option.
+
+</details>
+
+<details>
+
+<summary>An open vent never closes</summary>
+
+`Config.ResetMinutes = 0` or a `resetMinutes` hook returning `0` keeps it open. Close it with `/ventreset <id>` in the server console, or `RestoreVent(id)` / `ResetAll()` from your script.
+
+</details>
+
+<details>
+
+<summary>My casino script doesn't find the slots, tables or lucky wheel</summary>
+
+Since v1.3.0 the map uses the GTA models (names in the **Casino Props** tab). Update your script's model list to them. The lucky wheel itself is spawned by the script, on top of the base the map places.
 
 </details>
 
