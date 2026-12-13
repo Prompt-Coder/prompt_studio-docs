@@ -26,6 +26,13 @@
 
 {% updates format="full" %}
 {% update date="2026-12-12" %}
+## Elevators and hotel rooms (v1.3.0)
+
+* Teleport elevators between the garage lobby, the main lobby and the hotel floor: step into a lift and press **E** (floor menu with ox\_lib).
+* Rentable suites and penthouses with the free [**prompt\_hotel\_system**](https://github.com/Prompt-Coder/prompt_hotel_system) (FiveM Legacy): a receptionist at the main lobby front desk, 4 ST suites, 4 LX suites and 2 penthouses, each locked on its own door.
+* Vents 1.0.1: a vent action started while walking now plays from the right spot, facing the vent. `access = false` closes an action to every player.
+{% endupdate %}
+{% update date="2026-12-12" %}
 ## Climb in and lighter textures (v1.0.1)
 
 * Climb in: players climb through the open garage and outside wall grilles into the vent ducts (`prompt_casino_vents` 1.0.0).
@@ -153,6 +160,14 @@ A duct above the casino with covers you remove to drop down into the rooms below
 #### 🎲 Casino games
 
 The slots, tables and lucky wheel are the GTA models, ready for casino scripts (see the **Casino Props** tab). The casino games by Override Studio and Texas Hold'em come in the separate [**Prompt's - Casino Scripts**](https://portal.cfx.re/assets/granted-assets?page=1\&sort=asset.updated_at\&direction=asc\&search=Prompt%27s+-+Casino+Scripts) download.
+
+#### 🛗 Elevators
+
+The lifts in the garage lobby, the main lobby and on the hotel floor take you between the three floors: step in and press **E**. With **ox\_lib** a floor menu opens; without it the lift goes to the next floor. The stops are in `client/elevator.lua` (open file).
+
+#### 🛎️ Hotel rooms
+
+With the free [**prompt\_hotel\_system**](https://github.com/Prompt-Coder/prompt_hotel_system) installed, players rent the suites and penthouses at the main lobby front desk (rooms 501 to 510) and get the key to that door. Change the prices in `hotel_config.lua`, or in the hotel script's config with `Config.Overrides['prompt_diamond_casino:diamond']` (survives map updates). FiveM Legacy only for now.
 
 {% endtab %}
 
@@ -457,6 +472,8 @@ remove = {
 ```
 {% endcode %}
 
+`access = false` closes the action to every player and hides it from the target; your scripts can still run it with the server exports. Admins only: `access = { ace = 'casinovents.use' }` and `add_ace group.admin casinovents.use allow` in your `server.cfg`.
+
 All four actions with their defaults (label = key in `localization/`, icon, target reach, access rules):
 
 {% code title="config.lua" %}
@@ -711,6 +728,8 @@ Merging Prompt Studio maps with each other in Vertex Hub is **completely free**.
 {% tab title="Doorlock SQL" %}
 Ready-to-import **ox\_doorlock** config: **30 doors** across the casino, the main lobby, the garage, the stairwells and the hotel floor, including the 10 suite and penthouse entrances. Public doors start unlocked; staff, VIP and apartment doors start locked. Change `"state"` (1 = locked, 0 = unlocked) to suit your server.
 
+Using **prompt\_hotel\_system** for the suites? Leave out the 10 suite and penthouse doors (`LX-1` to `LX-4`, `ST-1` to `ST-4`, `PH-1`, `PH-2`): the hotel script locks those itself.
+
 | Name | Door | Starts |
 | --- | --- | --- |
 | `Diamond Casino 2-1` | Main lobby: restaurant (double) | unlocked |
@@ -790,7 +809,7 @@ INSERT INTO `ox_doorlock` (`id`, `name`, `data`) VALUES
 {% endtab %}
 
 {% tab title="For Developers" %}
-The map itself is data only: no scripts, exports or commands. The vent exports, events and hooks are in the **Vents** tab.
+The map has no exports or commands. Its scripts: `client/duct_camera.lua` (first person in the ducts), `client/elevator.lua` (the lifts, stops at the top of the file) and `hotel_config.lua` / `hotel_register.lua` (the rooms for prompt\_hotel\_system, inert without it). The vent exports, events and hooks are in the **Vents** tab.
 
 * **Entity sets** (room styles): `entity_set_5` / `entity_set_6` (LX suites), `entity_set_1` / `entity_set_2` (ST suites), `entity_set_3` / `entity_set_4` (penthouses). The first of each pair is the default, set by the map.
 * **Finding a suite's interior:** `GetInteriorAtCoordsWithType` with the suite's position and interior type from the **Room Styles** snippet (`cas_lx_shell_col`, `cas_st_room_shell_col`, `cas_ph_shell_col`).
